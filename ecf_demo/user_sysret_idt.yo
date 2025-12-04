@@ -1,0 +1,6 @@
+0x2000: 30F21520000000000000   | irmovq $after,%rdx     # rdx = &after (0x2015)
+0x200A: C1                     | .byte 0xC1   # SYS ifun=1 -> EXC_SYSRET
+
+0x200B: 30F0E703000000000000   | irmovq $888,%rax       # 理想情况下被跳过，看不到 rax=888
+0x2015: 30F30300000000000000   | irmovq $3,%rbx         # after: 标记我们确实跳到这里
+0x201F: 00                     | halt

@@ -1,0 +1,4 @@
+0x000: 30f74000000000000000 | irmovq array, %rdi
+0x00a: 30f00300000000000000 | irmovq $3, %rax
+0x014: 00                   | halt
+0x040: 4000000000000000     | array: .quad array

@@ -1,0 +1,86 @@
+# demo_user_cache.ys
+# 在用户区 0x2000 开始的简单 demo：
+#   多次循环遍历一个长度为 20 的 long 数组，求和。
+#   结果保存在 %rax，最后 HALT。
+#
+# 设计目标：制造大量顺序访问，方便观察 Cache 的 hit / miss 行为。
+
+    .pos 0x2000          # 用户程序入口地址（和 USER_MEM_BASE 对齐）
+
+########################
+# 寄存器约定
+# %rax : 累加和 sum
+# %rdi : 当前数组元素地址 &a[i]
+# %rcx : 内层循环计数 i（20 个元素）
+# %r12 : 外层循环计数（重复多次，放大访问次数）
+# %r8  : 常量 8（每个 long 的大小）
+# %r9  : 常量 1（循环减 1 用）
+########################
+
+main:
+    # 外层循环次数：比如 100 次（你可以以后改大一点）
+    irmovq $100, %r12         # r12 = 100  (outer loop count)
+
+    # 常量准备
+    irmovq $8,  %r8           # r8  = 8    (sizeof(long))
+    irmovq $1,  %r9           # r9  = 1
+
+outer_loop:
+    # 内层初始化：sum = 0, i = 20, &a[0]
+    xorq   %rax, %rax         # sum = 0
+    irmovq $20, %rcx          # rcx = 20 (array length)
+    irmovq array, %rdi        # rdi = &array[0]
+
+inner_loop:
+    # if (rcx == 0) break;
+    andq   %rcx, %rcx         # 设置条件码
+    jle    end_inner          # rcx <= 0 ? 跳出内层循环
+
+    # 读取当前元素：val = *rdi
+    mrmovq 0(%rdi), %rbx      # rbx = *rdi
+
+    # sum += val
+    addq   %rbx, %rax
+
+    # rdi += 8   （移动到下一个 long）
+    addq   %r8, %rdi
+
+    # rcx--      （i--）
+    subq   %r9, %rcx
+    jmp    inner_loop
+
+end_inner:
+    # 外层循环次数 r12--，如果还没到 0，则继续
+    subq   %r9, %r12
+    jg     outer_loop         # r12 > 0 ? 再来一圈
+
+done:
+    halt                      # 最终结果在 %rax 中
+
+
+########################
+# 数据区：长度为 20 的 long 数组
+########################
+
+    .align 8
+array:
+    .quad 1
+    .quad 2
+    .quad 3
+    .quad 4
+    .quad 5
+    .quad 6
+    .quad 7
+    .quad 8
+    .quad 9
+    .quad 10
+    .quad 11
+    .quad 12
+    .quad 13
+    .quad 14
+    .quad 15
+    .quad 16
+    .quad 17
+    .quad 18
+    .quad 19
+    .quad 20

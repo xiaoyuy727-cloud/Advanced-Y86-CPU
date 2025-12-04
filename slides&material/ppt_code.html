@@ -1,0 +1,2243 @@
+page 1
+
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Y86-64 模拟器拓展 - 封面</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        /* Custom background pattern using SVG */
+        .circuit-bg {
+            background-color: #0f172a;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 10 L90 10 M10 50 L90 50 M10 90 L90 90 M50 10 L50 90' stroke='%231e293b' stroke-width='1' fill='none' opacity='0.3'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%23334155' opacity='0.5'/%3E%3Ccircle cx='90' cy='10' r='2' fill='%23334155' opacity='0.5'/%3E%3Ccircle cx='10' cy='90' r='2' fill='%23334155' opacity='0.5'/%3E%3Ccircle cx='90' cy='90' r='2' fill='%23334155' opacity='0.5'/%3E%3C/svg%3E");
+            background-size: 100px 100px;
+        }
+
+        .tech-border {
+            position: relative;
+        }
+        .tech-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 20px;
+            height: 20px;
+            border-top: 2px solid #22d3ee;
+            border-left: 2px solid #22d3ee;
+        }
+        .tech-border::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 20px;
+            height: 20px;
+            border-bottom: 2px solid #22d3ee;
+            border-right: 2px solid #22d3ee;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] circuit-bg relative flex flex-col items-center justify-center overflow-hidden">
+<!-- Decorative Elements: Large Abstract Chip in Background -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-gray-800 rounded-full opacity-20 pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-gray-700 rounded-full opacity-20 pointer-events-none border-dashed"></div>
+<!-- Top Decoration -->
+<div class="absolute top-0 left-0 w-full h-2 bg-gray-800">
+<div class="w-1/3 h-full bg-cyan-500 mx-auto"></div>
+</div>
+<!-- Main Content Container -->
+<div class="z-10 flex flex-col items-center text-center max-w-5xl animate-fade-in-up">
+<!-- Icon -->
+<div class="mb-8 p-6 rounded-2xl bg-slate-800 bg-opacity-50 border border-slate-700 tech-border shadow-2xl">
+<i class="fas fa-microchip text-7xl text-cyan-400"></i>
+</div>
+<!-- Title Group -->
+<div class="space-y-4 mb-12">
+<h1 class="text-6xl font-black text-white tracking-tight leading-tight glow-text">
+                    Y86-64 模拟器拓展
+                </h1>
+<div class="flex items-center justify-center space-x-4 text-4xl font-bold text-cyan-400 mt-2">
+<span>ECF</span>
+<span class="text-gray-600">•</span>
+<span>Cache</span>
+<span class="text-gray-600">•</span>
+<span>Reloc Linker</span>
+</div>
+<p class="text-2xl text-gray-400 font-light mt-6 border-t border-gray-700 pt-6 inline-block px-12">
+                    ICS 期末大作业（深入理解计算机系统）
+                </p>
+</div>
+</div>
+<!-- Bottom Information Panel -->
+<div class="absolute bottom-0 w-full bg-slate-900 bg-opacity-90 border-t border-gray-800 backdrop-filter backdrop-blur-sm">
+<div class="max-w-6xl mx-auto px-12 py-6 flex justify-between items-end">
+<!-- Left: Course Info -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center text-gray-400 text-sm uppercase tracking-wider font-bold">
+<i class="fas fa-book mr-2"></i> 课程名称
+                    </div>
+<p class="text-xl font-medium text-white">深入理解计算机系统 (ICS)</p>
+</div>
+<!-- Center: Date -->
+<div class="flex flex-col space-y-1 text-center">
+<div class="text-gray-500 text-sm mono-font">2025-12-04</div>
+</div>
+<!-- Right: Personal Info -->
+<div class="flex space-x-12 text-right">
+<div class="flex flex-col space-y-1">
+<div class="text-gray-400 text-sm uppercase tracking-wider font-bold">指导老师</div>
+<p class="text-lg text-white">XXX</p>
+</div>
+<div class="flex flex-col space-y-1">
+<div class="text-gray-400 text-sm uppercase tracking-wider font-bold">学生信息</div>
+<p class="text-lg text-white">XXX <span class="text-gray-500 mx-1">|</span> <span class="mono-font text-cyan-400">XXX</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Corner Accents -->
+<div class="absolute top-8 left-8 text-cyan-900 opacity-50">
+<i class="fas fa-terminal text-4xl"></i>
+</div>
+<div class="absolute top-8 right-8 text-cyan-900 opacity-50">
+<i class="fas fa-network-wired text-4xl"></i>
+</div>
+</div>
+</body>
+</html>
+
+page 2
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>项目梗概：在 Y86 上“做系统 + 做实验”</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        /* Custom background pattern */
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .accent-border-l {
+            border-left: 4px solid #22d3ee;
+        }
+
+        .card-bg {
+            background-color: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Diagram styles */
+        .diagram-box {
+            transition: all 0.3s ease;
+        }
+        
+        .arrow-right {
+            width: 0; 
+            height: 0; 
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 12px solid #94a3b8;
+        }
+
+        .arrow-down {
+            width: 0; 
+            height: 0; 
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid #94a3b8;
+        }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="w-full h-20 bg-slate-800 border-b border-slate-700 flex items-center px-12 justify-between z-10">
+<div class="flex items-center space-x-4">
+<div class="w-2 h-8 bg-cyan-400 rounded-full"></div>
+<h1 class="text-3xl font-bold text-white tracking-tight">项目梗概：在 Y86 上“做系统 + 做实验”</h1>
+</div>
+<div class="text-gray-400 font-light mono-font text-sm">ICS Project Overview</div>
+</div>
+<!-- Main Content -->
+<div class="flex flex-1 p-12 gap-12">
+<!-- Left Column: Text Content (45%) -->
+<div class="w-[45%] flex flex-col space-y-6 z-10">
+<!-- Basic Info -->
+<div class="card-bg p-6 rounded-xl border border-slate-700">
+<h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center">
+<i class="fas fa-layer-group mr-3"></i>基础平台
+                    </h3>
+<p class="text-gray-300 leading-relaxed">
+                        课程提供的 Y86-64 单周期模拟器，支持基本指令集、寄存器和内存操作。
+                    </p>
+</div>
+<!-- Two Levels of Extension -->
+<div class="card-bg p-6 rounded-xl border border-slate-700 flex-1 flex flex-col">
+<h3 class="text-xl font-bold text-purple-400 mb-4 flex items-center">
+<i class="fas fa-code-branch mr-3"></i>项目拓展两层面
+                    </h3>
+<div class="space-y-5 flex-1">
+<div class="pl-4 accent-border-l">
+<p class="text-lg font-semibold text-white mb-1">1. 结构扩展 (Simulator 升级)</p>
+<ul class="list-disc list-inside text-gray-300 space-y-1 text-sm pl-2">
+<li>加入 ECF &amp; Kernel/User 二态机制</li>
+<li>加入 Data Cache 模型 (L1)</li>
+<li>加入 User Reloc Linker 工具</li>
+</ul>
+</div>
+<div class="pl-4" style="border-left: 4px solid #f59e0b;">
+<p class="text-lg font-semibold text-white mb-1">2. 实验平台 (验证与观测)</p>
+<ul class="list-disc list-inside text-gray-300 space-y-1 text-sm pl-2">
+<li><span class="text-cyan-300">6 个异常 demo</span>：验证 INS/ADR/SYS 等流程</li>
+<li><span class="text-cyan-300">4 个 cache demo</span>：验证局部性与 2-way 优化</li>
+<li>User 程序重定位前后的行为验证</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- CS:APP Mapping -->
+<div class="card-bg p-4 rounded-xl border border-slate-700">
+<div class="grid grid-cols-3 gap-2 text-center text-xs">
+<div class="bg-slate-800 p-2 rounded border border-slate-600">
+<div class="text-gray-400 mb-1">第 8 章 ECF</div>
+<div class="text-cyan-400 font-bold">Kernel/User + Syscall</div>
+</div>
+<div class="bg-slate-800 p-2 rounded border border-slate-600">
+<div class="text-gray-400 mb-1">第 6 章 Memory</div>
+<div class="text-green-400 font-bold">Cache + Locality</div>
+</div>
+<div class="bg-slate-800 p-2 rounded border border-slate-600">
+<div class="text-gray-400 mb-1">第 7 章 Linking</div>
+<div class="text-orange-400 font-bold">Reloc Linker</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Architecture Diagram (55%) -->
+<div class="w-[55%] relative flex flex-col">
+<div class="flex-1 bg-slate-800 rounded-2xl border border-slate-700 p-8 relative flex items-center justify-center overflow-hidden">
+<!-- Grid background for diagram area -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+<!-- Architecture Diagram Implementation -->
+<div class="relative w-full h-full flex flex-col items-center justify-center">
+<!-- Top Level: User Program Flow -->
+<div class="absolute top-4 w-full flex justify-center items-center space-x-4 mb-8">
+<div class="bg-orange-900/30 border border-orange-500/50 text-orange-200 px-3 py-1 rounded text-sm mono-font">user.ys</div>
+<div class="text-gray-500"><i class="fas fa-arrow-right"></i></div>
+<div class="bg-orange-600 text-white px-4 py-2 rounded-lg shadow-lg border border-orange-400 font-bold z-10">
+<i class="fas fa-link mr-2"></i>User Reloc Linker
+                            </div>
+<div class="text-gray-500"><i class="fas fa-arrow-right"></i></div>
+<div class="bg-orange-900/30 border border-orange-500/50 text-orange-200 px-3 py-1 rounded text-sm mono-font">user.yo</div>
+</div>
+<!-- Middle Level: CPU & Modules -->
+<div class="relative flex items-center justify-center w-full mt-16">
+<!-- Left Module: ECF -->
+<div class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-2 w-48">
+<div class="bg-blue-600/90 text-white p-4 rounded-xl shadow-xl border-2 border-blue-400 z-20 text-center">
+<div class="text-2xl mb-2"><i class="fas fa-shield-alt"></i></div>
+<div class="font-bold text-sm">ECF &amp; Kernel/User Mode</div>
+<div class="text-xs text-blue-200 mt-1">ISA &amp; Status Ext.</div>
+</div>
+<!-- Connector -->
+<div class="absolute top-1/2 right-[-20px] w-[20px] h-[2px] bg-blue-400 transform -translate-y-1/2"></div>
+<div class="absolute top-1/2 right-[-24px] transform -translate-y-1/2 text-blue-400 text-lg">▶</div>
+</div>
+<!-- Center: CPU -->
+<div class="w-64 h-48 bg-gray-700 rounded-lg border-4 border-gray-500 shadow-2xl flex flex-col items-center justify-center z-10 mx-auto relative">
+<div class="absolute top-2 left-2 w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+<div class="text-gray-300 text-xs mb-2 mono-font">SIMULATOR CORE</div>
+<i class="fas fa-microchip text-5xl text-gray-400 mb-3"></i>
+<div class="text-xl font-black text-white tracking-widest">Y86 Baseline</div>
+<div class="text-lg font-bold text-gray-300">CPU</div>
+</div>
+<!-- Right Module: Cache -->
+<div class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-2 w-48 flex items-center">
+<!-- Connector -->
+<div class="absolute top-1/2 left-[-24px] transform -translate-y-1/2 text-green-400 text-lg rotate-180">▶</div>
+<div class="absolute top-1/2 left-[-20px] w-[20px] h-[2px] bg-green-400 transform -translate-y-1/2"></div>
+<div class="bg-green-600/90 text-white p-4 rounded-xl shadow-xl border-2 border-green-400 z-20 text-center w-full">
+<div class="text-2xl mb-2"><i class="fas fa-memory"></i></div>
+<div class="font-bold text-sm">Data Cache Model</div>
+<div class="text-xs text-green-200 mt-1">Direct / 2-Way</div>
+</div>
+</div>
+</div>
+<!-- Bottom Level: Memory -->
+<div class="mt-8 w-full flex justify-center relative">
+<!-- Connection lines -->
+<div class="absolute top-[-32px] h-[32px] w-[2px] bg-gray-500 right-[25%]"></div>
+<div class="w-3/4 h-16 bg-slate-900 rounded-lg border-2 border-slate-600 flex items-center justify-center space-x-8 shadow-inner">
+<div class="flex flex-col items-center">
+<span class="text-xs text-gray-500">0x0000</span>
+<span class="text-blue-400 font-mono font-bold">Kernel Space</span>
+</div>
+<div class="h-8 w-[1px] bg-slate-700"></div>
+<div class="flex flex-col items-center">
+<span class="text-xs text-gray-500">0x2000</span>
+<span class="text-orange-400 font-mono font-bold">User Space</span>
+</div>
+</div>
+</div>
+<!-- Downward arrow from Linker output to Memory User Space -->
+<svg class="absolute top-[50px] right-[15%] w-[100px] h-[350px] pointer-events-none z-0" style="overflow: visible;">
+<path d="M 50 0 L 50 330" fill="none" opacity="0.6" stroke="#f97316" stroke-dasharray="4" stroke-width="2"></path>
+<polygon fill="#f97316" opacity="0.6" points="50,335 45,325 55,325"></polygon>
+</svg>
+</div>
+</div>
+<!-- Caption -->
+<div class="mt-4 text-center">
+<p class="text-gray-400 text-sm bg-slate-800/50 inline-block px-4 py-2 rounded-full border border-slate-700">
+<i class="fas fa-flask text-cyan-400 mr-2"></i>
+                        + 多个 demo 程序作为实验验证（exceptions / locality / relocation）
+                    </p>
+</div>
+</div>
+</div>
+<!-- Decorative corners -->
+<div class="absolute bottom-0 right-0 p-4 opacity-20">
+<i class="fas fa-project-diagram text-6xl text-white"></i>
+</div>
+</div>
+</body>
+</html>
+
+page 3
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>整体框架：状态 · 功能模块 · JSON 日志</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom Scrollbar for code blocks if needed */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569; 
+            border-radius: 3px;
+        }
+
+        .card-hover {
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card-hover:hover {
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .code-keyword { color: #c678dd; }
+        .code-function { color: #61afef; }
+        .code-string { color: #98c379; }
+        .code-number { color: #d19a66; }
+        .code-comment { color: #5c6370; font-style: italic; }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-indigo-500 p-2 rounded-lg">
+<i class="fas fa-sitemap text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">整体框架：状态 · 功能模块 · JSON 日志</h1>
+</div>
+<div class="flex space-x-6 text-sm font-medium text-gray-400">
+<div class="flex items-center"><div class="w-3 h-3 rounded-full bg-blue-500 mr-2"></div>State</div>
+<div class="flex items-center"><div class="w-3 h-3 rounded-full bg-purple-500 mr-2"></div>Function</div>
+<div class="flex items-center"><div class="w-3 h-3 rounded-full bg-emerald-500 mr-2"></div>Log</div>
+</div>
+</div>
+<!-- Main Content - Three Panels -->
+<div class="flex-1 flex p-6 gap-6 overflow-hidden">
+<!-- Panel 1: CPU State (Blue Theme) -->
+<div class="flex-1 flex flex-col bg-slate-800/50 border-t-4 border-blue-500 rounded-xl overflow-hidden relative card-hover">
+<div class="absolute top-0 right-0 p-4 text-blue-500/10 text-6xl"><i class="fas fa-memory"></i></div>
+<div class="p-5 pb-2 border-b border-slate-700/50">
+<h2 class="text-xl font-bold text-blue-400 mb-1">CPU 状态结构</h2>
+<p class="text-xs text-gray-400 mono-font">class Y86Simulator Members</p>
+</div>
+<div class="p-5 space-y-4 overflow-y-auto">
+<!-- Basic State -->
+<div class="bg-slate-700/50 rounded-lg p-3 border border-slate-600/50">
+<h3 class="text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider border-b border-slate-600 pb-1">基本状态</h3>
+<div class="grid grid-cols-2 gap-2 text-sm mono-font">
+<div class="flex items-center text-gray-300"><span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>pc</div>
+<div class="flex items-center text-gray-300"><span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>stat</div>
+<div class="col-span-2 flex items-center text-gray-300"><span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>cc [ZF/SF/OF]</div>
+<div class="col-span-2 flex items-center text-gray-300"><span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>regs[15] <span class="text-gray-500 ml-2 text-xs">(rax..r14)</span></div>
+</div>
+</div>
+<!-- Memory -->
+<div class="bg-slate-700/50 rounded-lg p-3 border border-slate-600/50">
+<h3 class="text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider border-b border-slate-600 pb-1">物理内存</h3>
+<p class="text-xs text-gray-400 mb-1">稀疏存储实现：</p>
+<p class="text-sm mono-font text-yellow-300">std::map&lt;int, uint8_t&gt; mem</p>
+</div>
+<!-- Extended State -->
+<div class="bg-blue-900/20 rounded-lg p-3 border border-blue-500/30">
+<h3 class="text-sm font-bold text-blue-300 mb-2 uppercase tracking-wider border-b border-blue-800 pb-1">ECF 扩展状态</h3>
+<ul class="space-y-2 text-sm mono-font">
+<li class="flex justify-between">
+<span class="text-gray-300">mode</span>
+<span class="text-green-400">KERNEL / USER</span>
+</li>
+<li class="flex justify-between">
+<span class="text-gray-300">pending_exc</span>
+<span class="text-red-400">EXC_*</span>
+</li>
+<li class="flex justify-between">
+<span class="text-gray-300">current_inst</span>
+<span class="text-gray-500 text-xs">Decoded</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Panel 2: Function Modules (Purple Theme) -->
+<div class="flex-1 flex flex-col bg-slate-800/50 border-t-4 border-purple-500 rounded-xl overflow-hidden relative card-hover">
+<div class="absolute top-0 right-0 p-4 text-purple-500/10 text-6xl"><i class="fas fa-cogs"></i></div>
+<div class="p-5 pb-2 border-b border-slate-700/50">
+<h2 class="text-xl font-bold text-purple-400 mb-1">功能模块层次</h2>
+<p class="text-xs text-gray-400">从加载到执行的核心流程</p>
+</div>
+<div class="p-5 flex flex-col space-y-3 h-full justify-between">
+<!-- Step 4: Run Loop -->
+<div class="bg-slate-700/80 p-3 rounded border-l-4 border-purple-400 shadow-lg">
+<div class="flex justify-between items-center mb-1">
+<span class="font-bold text-white text-sm">4. 运行总控 run()</span>
+<i class="fas fa-play-circle text-purple-400"></i>
+</div>
+<p class="text-xs text-gray-400">循环调用 <span class="mono-font text-purple-300">decode_execute()</span>，每步调用 <span class="mono-font text-emerald-300">dumpState()</span></p>
+</div>
+<div class="flex justify-center"><i class="fas fa-arrow-down text-gray-600"></i></div>
+<!-- Step 3: Pipeline -->
+<div class="bg-slate-700/80 p-3 rounded border-l-4 border-purple-400 shadow-lg">
+<div class="flex justify-between items-center mb-1">
+<span class="font-bold text-white text-sm">3. 指令流水层</span>
+<i class="fas fa-stream text-purple-400"></i>
+</div>
+<ul class="text-xs text-gray-300 space-y-1 pl-4 list-disc marker:text-purple-500">
+<li><span class="mono-font text-yellow-200">fetch()</span>: 取指并填充结构</li>
+<li><span class="mono-font text-yellow-200">decode_execute()</span>: 执行逻辑</li>
+<li class="text-pink-300 font-bold">尾部检查 pending_exc → handleException()</li>
+</ul>
+</div>
+<div class="flex justify-center"><i class="fas fa-arrow-down text-gray-600"></i></div>
+<!-- Step 2: Memory Access (Key Layer) -->
+<div class="bg-slate-700/80 p-3 rounded border-l-4 border-purple-400 shadow-lg bg-purple-900/20">
+<div class="flex justify-between items-center mb-1">
+<span class="font-bold text-white text-sm">2. 内存访问 (关键下沉)</span>
+<i class="fas fa-microchip text-purple-400"></i>
+</div>
+<p class="text-xs text-gray-300 mb-1 mono-font">readByte/Word, writeByte/Word</p>
+<div class="text-xs bg-slate-900/50 p-2 rounded text-purple-200">
+<i class="fas fa-check-circle mr-1"></i>统一调用 <span class="font-bold">canAccessAddress()</span> 查权限<br/>
+<i class="fas fa-database mr-1"></i>Cache 访问插入点
+                        </div>
+</div>
+<div class="flex justify-center"><i class="fas fa-arrow-down text-gray-600"></i></div>
+<!-- Step 1: Loader -->
+<div class="bg-slate-700/80 p-3 rounded border-l-4 border-purple-400 shadow-lg opacity-80">
+<div class="flex justify-between items-center mb-1">
+<span class="font-bold text-white text-sm">1. 加载层</span>
+<i class="fas fa-upload text-purple-400"></i>
+</div>
+<p class="text-xs text-gray-400 mono-font">loadYoToMem() <span class="text-gray-500">- Kernel/User 区域控制</span></p>
+</div>
+</div>
+</div>
+<!-- Panel 3: JSON Log (Emerald Theme) -->
+<div class="flex-1 flex flex-col bg-slate-800/50 border-t-4 border-emerald-500 rounded-xl overflow-hidden relative card-hover">
+<div class="absolute top-0 right-0 p-4 text-emerald-500/10 text-6xl"><i class="fas fa-file-code"></i></div>
+<div class="p-5 pb-2 border-b border-slate-700/50">
+<h2 class="text-xl font-bold text-emerald-400 mb-1">JSON 日志系统</h2>
+<p class="text-xs text-gray-400">让模拟器变成“可观测实验平台”</p>
+</div>
+<div class="p-5 flex flex-col h-full">
+<!-- Terminal Window Look -->
+<div class="bg-slate-900 rounded-lg border border-slate-700 flex-1 font-mono text-xs p-4 overflow-hidden relative shadow-inner">
+<div class="absolute top-0 left-0 w-full h-6 bg-slate-800 border-b border-slate-700 flex items-center px-2 space-x-1">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<div class="ml-2 text-gray-500 text-[10px]">output.json</div>
+</div>
+<div class="mt-4 text-gray-300 space-y-1">
+<p><span class="code-string">"PC"</span>: <span class="code-number">256</span>,</p>
+<p><span class="code-string">"STAT"</span>: <span class="code-string">"AOK"</span>,</p>
+<p><span class="code-string">"MODE"</span>: <span class="code-string">"USER"</span>,</p>
+<p><span class="code-string">"EXC"</span>: <span class="code-string">"NONE"</span>,</p>
+<p><span class="code-string">"INST"</span>: {</p>
+<p class="pl-4"><span class="code-string">"asm"</span>: <span class="code-string">"rrmovq %rax, %rbx"</span>,</p>
+<p class="pl-4"><span class="code-string">"icode"</span>: <span class="code-number">2</span></p>
+<p>},</p>
+<p><span class="code-string">"CC"</span>: { <span class="code-string">"ZF"</span>: <span class="code-keyword">true</span>, <span class="code-string">"SF"</span>: <span class="code-keyword">false</span> },</p>
+<p><span class="code-string">"CACHE"</span>: {</p>
+<p class="pl-4"><span class="code-string">"hits"</span>: <span class="code-number">120</span>,</p>
+<p class="pl-4"><span class="code-string">"misses"</span>: <span class="code-number">5</span></p>
+<p>}</p>
+<p class="text-gray-600">...</p>
+</div>
+</div>
+<!-- Description Box -->
+<div class="mt-4 bg-emerald-900/20 border border-emerald-500/30 p-3 rounded text-xs">
+<h4 class="text-emerald-400 font-bold mb-1"><i class="fas fa-eye mr-1"></i>关键作用</h4>
+<p class="text-emerald-100 leading-relaxed">
+                            run() 循环每条指令后 dump 一帧，支撑后续 6 个异常 demo 和 4 个 cache demo 的数据可视化分析。
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Note -->
+<div class="absolute bottom-2 right-6 text-[10px] text-gray-600">
+            * ECF = Exceptional Control Flow
+        </div>
+</div>
+</body>
+</html>
+
+page 4
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECF 硬件布局：ISA/异常码/状态扩展 &amp; Kernel 内存区</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-glow-blue {
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+        
+        .card-glow-orange {
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.1);
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+
+        .mem-cell {
+            transition: all 0.2s;
+        }
+        .mem-cell:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-blue-600 p-2 rounded-lg">
+<i class="fas fa-microchip text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">ECF 硬件布局：ISA/异常码/状态扩展 &amp; Kernel 内存区</h1>
+</div>
+<div class="flex space-x-6 text-sm font-medium text-gray-400">
+<div class="flex items-center"><i class="fas fa-cube mr-2 text-blue-400"></i>CPU 扩展</div>
+<div class="flex items-center"><i class="fas fa-memory mr-2 text-orange-400"></i>内存布局</div>
+</div>
+</div>
+<!-- Main Content - Two Columns -->
+<div class="flex-1 flex p-8 gap-8 overflow-hidden">
+<!-- Left Column: CPU Extension (Blue Theme) -->
+<div class="w-1/2 flex flex-col space-y-6">
+<div class="flex items-center space-x-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 border border-blue-500/30">
+<i class="fas fa-bolt"></i>
+</div>
+<h2 class="text-xl font-bold text-blue-400">CPU 扩展：让 Y86“懂得异常”</h2>
+</div>
+<!-- ISA Extension -->
+<div class="bg-slate-800/60 rounded-xl p-5 border border-slate-700 card-glow-blue">
+<h3 class="text-sm font-bold text-white mb-3 flex items-center">
+<i class="fas fa-code mr-2 text-blue-400"></i>指令集扩展
+                    </h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-900/50 p-3 rounded border-l-4 border-blue-500">
+<div class="flex justify-between items-center mb-1">
+<span class="text-blue-300 font-bold mono-font">SYS</span>
+<span class="text-xs text-gray-500 mono-font">icode=0xC</span>
+</div>
+<p class="text-xs text-gray-400">系统调用入口，ifun 区分类型 (syscall/sysret)</p>
+</div>
+<div class="bg-slate-900/50 p-3 rounded border-l-4 border-red-500">
+<div class="flex justify-between items-center mb-1">
+<span class="text-red-300 font-bold mono-font">IRET</span>
+<span class="text-xs text-gray-500 mono-font">icode=0xD</span>
+</div>
+<p class="text-xs text-gray-400">异常/中断返回，<span class="text-red-400">仅内核态允许</span></p>
+</div>
+</div>
+</div>
+<!-- Exception Codes & State -->
+<div class="bg-slate-800/60 rounded-xl p-5 border border-slate-700 card-glow-blue flex-1">
+<h3 class="text-sm font-bold text-white mb-3 flex items-center">
+<i class="fas fa-list-ul mr-2 text-blue-400"></i>异常码 &amp; 新增状态
+                    </h3>
+<div class="flex space-x-4 h-full">
+<!-- Exception Codes List -->
+<div class="w-1/2 space-y-2 text-xs">
+<div class="flex items-center p-2 bg-slate-700/30 rounded">
+<span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+<span class="text-gray-300 mono-font mr-2">EXC_ADR</span>
+<span class="text-gray-500">地址异常</span>
+</div>
+<div class="flex items-center p-2 bg-slate-700/30 rounded">
+<span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+<span class="text-gray-300 mono-font mr-2">EXC_INS</span>
+<span class="text-gray-500">非法指令</span>
+</div>
+<div class="flex items-center p-2 bg-slate-700/30 rounded">
+<span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+<span class="text-gray-300 mono-font mr-2">EXC_ARITH</span>
+<span class="text-gray-500">算术溢出</span>
+</div>
+<div class="flex items-center p-2 bg-slate-700/30 rounded">
+<span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
+<span class="text-gray-300 mono-font mr-2">EXC_SYS_*</span>
+<span class="text-gray-500">系统调用</span>
+</div>
+</div>
+<!-- State Registers -->
+<div class="w-1/2 space-y-3">
+<div class="bg-slate-900 p-3 rounded border border-slate-600">
+<div class="text-gray-400 text-xs mb-1">Mode Register</div>
+<div class="flex justify-between text-xs font-bold">
+<span class="text-green-400">MODE_KERNEL</span>
+<span class="text-gray-600">|</span>
+<span class="text-yellow-400">MODE_USER</span>
+</div>
+</div>
+<div class="bg-slate-900 p-3 rounded border border-slate-600">
+<div class="text-gray-400 text-xs mb-1">Pending Exception</div>
+<div class="text-red-400 text-xs mono-font">pending_exc</div>
+<p class="text-[10px] text-gray-500 mt-1">记录本条指令首个异常</p>
+</div>
+<!-- Concept Highlight -->
+<div class="bg-blue-900/20 p-2 rounded border border-blue-500/30 mt-auto">
+<p class="text-[10px] text-blue-200 leading-tight">
+<i class="fas fa-lightbulb text-yellow-400 mr-1"></i>
+<strong>统一异常入口：</strong>decode_execute 尾部统一检查 pending_exc，调用 handleException
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Memory & Vector Table (Orange Theme) -->
+<div class="w-1/2 flex flex-col space-y-6">
+<div class="flex items-center space-x-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 border border-orange-500/30">
+<i class="fas fa-map"></i>
+</div>
+<h2 class="text-xl font-bold text-orange-400">Kernel 内存区 &amp; 统一异常向量表</h2>
+</div>
+<!-- Memory Layout Diagram -->
+<div class="flex-1 relative flex bg-slate-800/60 rounded-xl p-1 border border-slate-700 card-glow-orange overflow-hidden">
+<!-- Memory Map Visualization -->
+<div class="w-1/3 bg-slate-900 h-full border-r border-slate-700 flex flex-col relative p-4">
+<div class="absolute top-2 right-2 text-gray-600 text-xs mono-font">0x0000</div>
+<!-- Kernel Space -->
+<div class="w-full flex-1 bg-blue-900/20 border-2 border-dashed border-blue-500/50 rounded mb-2 flex flex-col items-center justify-center p-2 relative mem-cell">
+<div class="text-blue-400 font-bold text-sm mb-1">Kernel Space</div>
+<div class="text-xs text-blue-300/70 text-center">Code / Data</div>
+<!-- Vector Table Highlight -->
+<div class="w-4/5 h-8 bg-orange-500/20 border border-orange-400/50 rounded mt-2 flex items-center justify-center text-[10px] text-orange-300 mono-font">
+                                Vector Table
+                            </div>
+<!-- Arrow pointing to detail -->
+<div class="absolute right-[-25px] top-[60%] text-orange-400 text-xl animate-pulse"><i class="fas fa-caret-right"></i></div>
+</div>
+<div class="absolute top-[40%] right-2 text-gray-500 text-xs mono-font border-b border-gray-600 w-8 text-right">0x2000</div>
+<!-- User Space -->
+<div class="w-full flex-[1.5] bg-green-900/10 border-2 border-dashed border-green-500/30 rounded flex flex-col items-center justify-center p-2 mem-cell">
+<div class="text-green-400 font-bold text-sm">User Space</div>
+<div class="text-xs text-green-300/70 text-center mt-1">Text / Data / Stack</div>
+</div>
+<div class="absolute bottom-2 right-2 text-gray-600 text-xs mono-font">0x8000</div>
+</div>
+<!-- Vector Table Detail -->
+<div class="w-2/3 p-5 flex flex-col">
+<h3 class="text-sm font-bold text-orange-300 mb-4 border-b border-orange-500/30 pb-2">
+                            统一异常向量表 (IDT = Syscall Table)
+                        </h3>
+<div class="space-y-4">
+<div class="flex items-center text-xs mono-font text-gray-400 mb-2">
+<i class="fas fa-map-marker-alt mr-2 text-red-400"></i>
+                                Base: <span class="text-white ml-1">KERN_VEC_BASE = 0x0100</span>
+</div>
+<!-- Table Structure -->
+<div class="bg-slate-900 rounded-lg border border-slate-600 p-1 space-y-1">
+<!-- Header -->
+<div class="flex text-[10px] text-gray-500 px-2 py-1 border-b border-slate-700">
+<div class="w-20">Offset</div>
+<div class="flex-1">Content (Handler Address)</div>
+</div>
+<!-- Rows -->
+<div class="flex px-2 py-2 bg-slate-800/50 items-center">
+<div class="w-20 mono-font text-orange-300 text-xs">+ 0x00</div>
+<div class="flex-1 flex items-center">
+<span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+<span class="text-gray-300 text-xs">Handler for EXC_ADR</span>
+</div>
+</div>
+<div class="flex px-2 py-2 bg-slate-800/30 items-center">
+<div class="w-20 mono-font text-orange-300 text-xs">+ 0x08</div>
+<div class="flex-1 flex items-center">
+<span class="w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+<span class="text-gray-300 text-xs">Handler for EXC_INS</span>
+</div>
+</div>
+<div class="flex px-2 py-2 bg-slate-800/50 items-center">
+<div class="w-20 mono-font text-orange-300 text-xs">...</div>
+<div class="flex-1 text-gray-500 text-xs">...</div>
+</div>
+<div class="flex px-2 py-2 bg-slate-800/30 items-center border border-blue-500/50 rounded bg-blue-900/10">
+<div class="w-20 mono-font text-blue-300 text-xs">+ 8*code</div>
+<div class="flex-1 flex items-center">
+<span class="w-2 h-2 bg-blue-400 rounded-full mr-2"></span>
+<span class="text-white text-xs font-bold">Handler for SYSCALL</span>
+</div>
+</div>
+</div>
+<!-- Logic Box -->
+<div class="bg-gray-800 p-3 rounded border-l-4 border-orange-500 text-xs text-gray-300 font-mono">
+<p class="mb-1 text-orange-300">// Access Logic</p>
+<p>handler = *(u64*)(BASE + 8*exc);</p>
+<p>pc = handler;</p>
+<p>mode = MODE_KERNEL;</p>
+</div>
+</div>
+<!-- Quote -->
+<div class="mt-auto pt-4">
+<p class="text-sm text-gray-400 italic border-l-2 border-gray-600 pl-3">
+                                "Syscall 也是异常的一种，统一用一张表解决所有问题，简化了结构。"
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+page 5
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ECF 动态流程：pending_exc → handleException → IRET</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Flowchart styles */
+        .flow-node {
+            position: absolute;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            z-index: 10;
+            width: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .flow-node:hover {
+            transform: scale(1.05);
+            z-index: 20;
+        }
+
+        .node-user {
+            background-color: rgba(6, 78, 59, 0.9); /* emerald-900 */
+            border: 1px solid #34d399; /* emerald-400 */
+            color: #d1fae5;
+        }
+
+        .node-kernel {
+            background-color: rgba(30, 58, 138, 0.9); /* blue-900 */
+            border: 1px solid #60a5fa; /* blue-400 */
+            color: #dbeafe;
+        }
+
+        .node-error {
+            background-color: rgba(127, 29, 29, 0.9); /* red-900 */
+            border: 1px solid #f87171; /* red-400 */
+            color: #fee2e2;
+        }
+
+        .dashed-line {
+            stroke-dasharray: 5,5;
+        }
+
+        .key-point-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .key-point-card:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: rgba(96, 165, 250, 0.5);
+        }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-indigo-500 p-2 rounded-lg">
+<i class="fas fa-random text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">ECF 动态流程：从异常产生到 IRET 返回</h1>
+</div>
+<div class="flex space-x-4 text-sm font-medium text-gray-400">
+<div class="flex items-center"><span class="w-3 h-3 bg-emerald-500 rounded-full mr-2"></span>User Mode</div>
+<div class="flex items-center"><span class="w-3 h-3 bg-blue-500 rounded-full mr-2"></span>Kernel Mode</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col p-6 gap-4 overflow-hidden">
+<!-- Top Section: Flowchart Visualization (55% height) -->
+<div class="h-[55%] relative bg-slate-800/50 rounded-xl border border-slate-700 shadow-inner overflow-hidden">
+<!-- Background Zones -->
+<div class="absolute inset-0 flex">
+<div class="w-1/2 h-full bg-emerald-900/10 border-r-2 border-dashed border-slate-600 flex justify-center pt-2">
+<p class="text-emerald-500/30 font-bold text-4xl uppercase tracking-widest select-none">User Space</p>
+</div>
+<div class="w-1/2 h-full bg-blue-900/10 flex justify-center pt-2">
+<p class="text-blue-500/30 font-bold text-4xl uppercase tracking-widest select-none">Kernel Space</p>
+</div>
+</div>
+<!-- SVG Connecting Lines -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0">
+<defs>
+<marker id="arrowhead" markerheight="7" markerwidth="10" orient="auto" refx="10" refy="3.5">
+<polygon fill="#94a3b8" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+<marker id="arrowhead-blue" markerheight="7" markerwidth="10" orient="auto" refx="10" refy="3.5">
+<polygon fill="#60a5fa" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+<!-- User Side Flow -->
+<path d="M 200 60 L 200 90" marker-end="url(#arrowhead)" stroke="#94a3b8" stroke-width="2"></path>
+<path d="M 200 130 L 200 160" marker-end="url(#arrowhead)" stroke="#94a3b8" stroke-width="2"></path>
+<!-- Cross to Kernel -->
+<path d="M 280 180 L 450 180" marker-end="url(#arrowhead-blue)" stroke="#60a5fa" stroke-dasharray="5,5" stroke-width="3"></path> <!-- Cross Right -->
+<!-- Kernel Side Flow -->
+<path d="M 530 200 L 530 230" marker-end="url(#arrowhead)" stroke="#94a3b8" stroke-width="2"></path>
+<path d="M 530 270 L 530 300" marker-end="url(#arrowhead)" stroke="#94a3b8" stroke-width="2"></path>
+<!-- Cross Back to User -->
+<path d="M 450 320 L 390 320" marker-end="url(#arrowhead-blue)" stroke="#60a5fa" stroke-dasharray="5,5" stroke-width="3"></path> <!-- Cross Left -->
+<!-- Final User Step -->
+<path d="M 310 320 L 280 320" marker-end="url(#arrowhead)" stroke="#94a3b8" stroke-width="2"></path>
+</svg>
+<!-- Nodes -->
+<!-- Step 1 -->
+<div class="flow-node node-user" style="top: 20px; left: 120px;">
+<i class="fas fa-play mb-1"></i>
+<p>1. User Execution</p>
+<p class="text-[10px] opacity-70 font-normal">Normal Instruction / SYS</p>
+</div>
+<!-- Step 2 -->
+<div class="flow-node node-error" style="top: 90px; left: 120px;">
+<i class="fas fa-exclamation-triangle mb-1"></i>
+<p>2. Raise Exception</p>
+<p class="text-[10px] opacity-70 font-normal font-mono">raiseException(EXC_*)</p>
+</div>
+<!-- Step 3 -->
+<div class="flow-node node-user" style="top: 160px; left: 120px;">
+<i class="fas fa-search mb-1"></i>
+<p>3. Check Pending</p>
+<p class="text-[10px] opacity-70 font-normal">decode_execute tail</p>
+</div>
+<!-- Step 4 (Transition) -->
+<div class="flow-node node-kernel" style="top: 160px; left: 450px; border-color: #facc15; box-shadow: 0 0 10px rgba(250, 204, 21, 0.2);">
+<i class="fas fa-door-open mb-1 text-yellow-400"></i>
+<p class="text-yellow-300">4. handleException</p>
+<p class="text-[10px] opacity-70 font-normal">Push Trap Frame &amp; Jump</p>
+</div>
+<!-- Step 5 -->
+<div class="flow-node node-kernel" style="top: 230px; left: 450px;">
+<i class="fas fa-cogs mb-1"></i>
+<p>5. Kernel Handler</p>
+<p class="text-[10px] opacity-70 font-normal">Logic Execution</p>
+</div>
+<!-- Step 6 -->
+<div class="flow-node node-kernel" style="top: 300px; left: 450px;">
+<i class="fas fa-reply mb-1"></i>
+<p>6. Execute IRET</p>
+<p class="text-[10px] opacity-70 font-normal">Privileged Inst</p>
+</div>
+<!-- Step 7 -->
+<div class="flow-node node-user" style="top: 300px; left: 310px; width: 130px;">
+<i class="fas fa-box-open mb-1"></i>
+<p>7. popTrapFrame</p>
+</div>
+<!-- Step 8 -->
+<div class="flow-node node-user" style="top: 300px; left: 120px;">
+<i class="fas fa-forward mb-1"></i>
+<p>8. Resume User</p>
+<p class="text-[10px] opacity-70 font-normal">Continue @ fault_pc / next</p>
+</div>
+</div>
+<!-- Bottom Section: Key Points (45% height) -->
+<div class="flex-1 grid grid-cols-4 gap-4">
+<!-- Point 1 -->
+<div class="key-point-card rounded-xl p-4 flex flex-col relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-red-500"></div>
+<h3 class="text-red-400 font-bold text-sm mb-2 flex items-center">
+<span class="bg-red-500/20 w-6 h-6 rounded flex items-center justify-center mr-2 text-xs">1</span>
+                        异常产生
+                    </h3>
+<p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                        不直接修改 stat，而是设置挂起标志。只保留指令周期内第一个异常。
+                    </p>
+<div class="mt-auto bg-slate-900 p-2 rounded border border-slate-700">
+<p class="text-[10px] mono-font text-gray-400">
+<span class="text-purple-400">void</span> raiseException(exc) {<br/>
+                              <span class="text-purple-400">if</span> (pending == NONE)<br/>
+                                pending = exc;<br/>
+                            }
+                        </p>
+</div>
+</div>
+<!-- Point 2 -->
+<div class="key-point-card rounded-xl p-4 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-yellow-500"></div>
+<h3 class="text-yellow-400 font-bold text-sm mb-2 flex items-center">
+<span class="bg-yellow-500/20 w-6 h-6 rounded flex items-center justify-center mr-2 text-xs">2</span>
+                        统一检测入口
+                    </h3>
+<p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                        在 <span class="mono-font text-yellow-200">decode_execute</span> 尾部统一检查，类似硬件写回阶段。
+                    </p>
+<div class="mt-auto bg-slate-900 p-2 rounded border border-slate-700">
+<p class="text-[10px] mono-font text-gray-400">
+<span class="text-purple-400">if</span> (pending != NONE) {<br/>
+                              <span class="text-gray-500">// SYS特殊: 用valP作PC</span><br/>
+                              handleException(pending, pc);<br/>
+                            }
+                        </p>
+</div>
+</div>
+<!-- Point 3 -->
+<div class="key-point-card rounded-xl p-4 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+<h3 class="text-blue-400 font-bold text-sm mb-2 flex items-center">
+<span class="bg-blue-500/20 w-6 h-6 rounded flex items-center justify-center mr-2 text-xs">3</span>
+                        handleException
+                    </h3>
+<p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                        切换内核态，压入上下文 (Trap Frame)，查表跳转。
+                    </p>
+<div class="mt-auto bg-slate-900 p-2 rounded border border-slate-700">
+<p class="text-[10px] mono-font text-gray-400">
+                            mode = KERNEL;<br/>
+                            push(trap_frame);<br/>
+                            regs[RAX] = exc_code;<br/>
+                            pc = mem[VEC_BASE + 8*exc];
+                        </p>
+</div>
+</div>
+<!-- Point 4 -->
+<div class="key-point-card rounded-xl p-4 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+<h3 class="text-emerald-400 font-bold text-sm mb-2 flex items-center">
+<span class="bg-emerald-500/20 w-6 h-6 rounded flex items-center justify-center mr-2 text-xs">4</span>
+                        IRET &amp; popFrame
+                    </h3>
+<p class="text-xs text-gray-300 mb-2 leading-relaxed">
+                        用户态执行 IRET 会触发非法指令。成功则恢复全套上下文。
+                    </p>
+<div class="mt-auto bg-slate-900 p-2 rounded border border-slate-700">
+<p class="text-[10px] mono-font text-gray-400">
+                            pop(old_mode, old_pc...);<br/>
+                            pc = old_pc;<br/>
+                            mode = old_mode;<br/>
+                            pending = NONE;
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+page 6
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>六种异常 demo 总览</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Card Styles */
+        .demo-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-card:hover {
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .label-badge {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-right: 6px;
+            min-width: 50px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        /* Scrollbar for card content if needed */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(148, 163, 184, 0.3);
+            border-radius: 2px;
+        }
+
+        .log-box {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-indigo-500 p-2 rounded-lg shadow-lg shadow-indigo-500/20">
+<i class="fas fa-th-large text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">六种异常 demo 总览</h1>
+</div>
+<div class="flex items-center space-x-2 text-sm text-gray-400 bg-slate-900/50 px-4 py-1.5 rounded-full border border-slate-700">
+<i class="fas fa-info-circle text-indigo-400"></i>
+<span>Json 日志观测导航索引</span>
+</div>
+</div>
+<!-- Main Grid Content -->
+<div class="flex-1 p-6 grid grid-cols-3 grid-rows-2 gap-5 overflow-hidden">
+<!-- 1. EXC_INS (Red) -->
+<div class="demo-card rounded-xl border border-slate-700 hover:border-red-500/50 group flex flex-col">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-red-500 group-hover:shadow-[0_0_15px_rgba(239,68,68,0.4)] transition-shadow"></div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-bold text-red-400 flex items-center">
+<i class="fas fa-bug mr-2 opacity-80"></i>EXC_INS
+                        </h3>
+<span class="text-xs font-mono text-gray-500">0x02</span>
+</div>
+<div class="space-y-2 text-sm text-gray-300 flex-1">
+<div class="flex items-start">
+<span class="label-badge bg-red-500/20 text-red-300">Trigger</span>
+<p class="flex-1 text-xs leading-relaxed">非法 icode/ifun 或用户态执行特权指令 (IRET)。</p>
+</div>
+<div class="flex items-start">
+<span class="label-badge bg-gray-700 text-gray-300">Act</span>
+<p class="flex-1 text-xs leading-relaxed">fetch/decode 检出 → raiseException → 进入 Handler。</p>
+</div>
+</div>
+<div class="mt-3 log-box p-2 rounded text-gray-400 group-hover:text-gray-200 transition-colors">
+<i class="fas fa-search mr-1 text-red-400"></i>
+<span class="text-red-300">EXC: NONE→INS</span> <span class="text-gray-500">|</span> <span class="text-blue-300">MODE: U→K</span>
+</div>
+</div>
+</div>
+<!-- 2. EXC_ADR (Orange) -->
+<div class="demo-card rounded-xl border border-slate-700 hover:border-orange-500/50 group flex flex-col">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-orange-500 group-hover:shadow-[0_0_15px_rgba(249,115,22,0.4)] transition-shadow"></div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-bold text-orange-400 flex items-center">
+<i class="fas fa-ban mr-2 opacity-80"></i>EXC_ADR
+                        </h3>
+<span class="text-xs font-mono text-gray-500">0x03</span>
+</div>
+<div class="space-y-2 text-sm text-gray-300 flex-1">
+<div class="flex items-start">
+<span class="label-badge bg-orange-500/20 text-orange-300">Trigger</span>
+<p class="flex-1 text-xs leading-relaxed">用户访问 Kernel 区或物理内存越界。</p>
+</div>
+<div class="flex items-start">
+<span class="label-badge bg-gray-700 text-gray-300">Act</span>
+<p class="flex-1 text-xs leading-relaxed">read/write 权限检查失败 → raiseException。</p>
+</div>
+</div>
+<div class="mt-3 log-box p-2 rounded text-gray-400 group-hover:text-gray-200 transition-colors">
+<i class="fas fa-search mr-1 text-orange-400"></i>
+<span class="text-orange-300">EXC: ADR</span> <span class="text-gray-500">|</span> MEM 访问失效
+                    </div>
+</div>
+</div>
+<!-- 3. EXC_ARITH (Yellow) -->
+<div class="demo-card rounded-xl border border-slate-700 hover:border-yellow-500/50 group flex flex-col">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-yellow-500 group-hover:shadow-[0_0_15px_rgba(234,179,8,0.4)] transition-shadow"></div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-bold text-yellow-400 flex items-center">
+<i class="fas fa-calculator mr-2 opacity-80"></i>EXC_ARITH
+                        </h3>
+<span class="text-xs font-mono text-gray-500">0x04</span>
+</div>
+<div class="space-y-2 text-sm text-gray-300 flex-1">
+<div class="flex items-start">
+<span class="label-badge bg-yellow-500/20 text-yellow-300">Trigger</span>
+<p class="flex-1 text-xs leading-relaxed">算术运算导致有符号溢出 (OF=1)。</p>
+</div>
+<div class="flex items-start">
+<span class="label-badge bg-gray-700 text-gray-300">Act</span>
+<p class="flex-1 text-xs leading-relaxed">ALU 设置 CC → 指令结束时 raiseException。</p>
+</div>
+</div>
+<div class="mt-3 log-box p-2 rounded text-gray-400 group-hover:text-gray-200 transition-colors">
+<i class="fas fa-search mr-1 text-yellow-400"></i>
+<span class="text-yellow-300">CC: OF=1</span> <span class="text-gray-500">→</span> Handler 记录
+                    </div>
+</div>
+</div>
+<!-- 4. HALT (Blue) -->
+<div class="demo-card rounded-xl border border-slate-700 hover:border-blue-500/50 group flex flex-col">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-blue-500 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-shadow"></div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-bold text-blue-400 flex items-center">
+<i class="fas fa-stop-circle mr-2 opacity-80"></i>HALT
+                        </h3>
+<span class="text-xs font-mono text-gray-500">STAT</span>
+</div>
+<div class="space-y-2 text-sm text-gray-300 flex-1">
+<div class="flex items-start">
+<span class="label-badge bg-blue-500/20 text-blue-300">Trigger</span>
+<p class="flex-1 text-xs leading-relaxed">用户程序正常结束，执行 HALT 指令。</p>
+</div>
+<div class="flex items-start">
+<span class="label-badge bg-gray-700 text-gray-300">Act</span>
+<p class="flex-1 text-xs leading-relaxed">Stat 从 AOK 变为 HLT，由外层 Loop 捕获并停机。</p>
+</div>
+</div>
+<div class="mt-3 log-box p-2 rounded text-gray-400 group-hover:text-gray-200 transition-colors">
+<i class="fas fa-search mr-1 text-blue-400"></i>
+                        STAT: <span class="text-green-400">AOK</span> <span class="text-gray-500">→</span> <span class="text-red-400">HLT</span>
+</div>
+</div>
+</div>
+<!-- 5. SYSCALL (Purple) -->
+<div class="demo-card rounded-xl border border-slate-700 hover:border-purple-500/50 group flex flex-col">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-purple-500 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.4)] transition-shadow"></div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-bold text-purple-400 flex items-center">
+<i class="fas fa-terminal mr-2 opacity-80"></i>Syscall (2 Types)
+                        </h3>
+<span class="text-xs font-mono text-gray-500">0x0C</span>
+</div>
+<div class="space-y-2 text-sm text-gray-300 flex-1">
+<div class="flex items-start">
+<span class="label-badge bg-purple-500/20 text-purple-300">Trigger</span>
+<p class="flex-1 text-xs leading-relaxed">SYS ifun=0 (MovReg) / ifun=1 (SysRet)。</p>
+</div>
+<div class="flex items-start">
+<span class="label-badge bg-gray-700 text-gray-300">Act</span>
+<p class="flex-1 text-xs leading-relaxed">Handler 修改寄存器 或 修改栈上返回地址 (Longjmp)。</p>
+</div>
+</div>
+<div class="mt-3 log-box p-2 rounded text-gray-400 group-hover:text-gray-200 transition-colors">
+<i class="fas fa-search mr-1 text-purple-400"></i>
+                        REG[%rax] 变化 <span class="text-gray-500">or</span> PC 跳跃
+                    </div>
+</div>
+</div>
+<!-- 6. EXC_INTR (Green) -->
+<div class="demo-card rounded-xl border border-slate-700 hover:border-emerald-500/50 group flex flex-col">
+<div class="absolute top-0 left-0 w-1.5 h-full bg-emerald-500 group-hover:shadow-[0_0_15px_rgba(16,185,129,0.4)] transition-shadow"></div>
+<div class="p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-3">
+<h3 class="text-lg font-bold text-emerald-400 flex items-center">
+<i class="fas fa-bolt mr-2 opacity-80"></i>EXC_INTR
+                        </h3>
+<span class="text-xs font-mono text-gray-500">0x08</span>
+</div>
+<div class="space-y-2 text-sm text-gray-300 flex-1">
+<div class="flex items-start">
+<span class="label-badge bg-emerald-500/20 text-emerald-300">Trigger</span>
+<p class="flex-1 text-xs leading-relaxed">测试代码显式触发中断 (模拟 Timer)。</p>
+</div>
+<div class="flex items-start">
+<span class="label-badge bg-gray-700 text-gray-300">Act</span>
+<p class="flex-1 text-xs leading-relaxed">完整走一遍 ECF 流程但 handler 立即返回。</p>
+</div>
+</div>
+<div class="mt-3 log-box p-2 rounded text-gray-400 group-hover:text-gray-200 transition-colors">
+<i class="fas fa-search mr-1 text-emerald-400"></i>
+                        Mode: <span class="text-emerald-300">U</span>→<span class="text-blue-300">K</span>→<span class="text-emerald-300">U</span> (快速往返)
+                    </div>
+</div>
+</div>
+</div>
+<!-- Footer Hint -->
+<div class="absolute bottom-4 w-full text-center pointer-events-none">
+<p class="text-xs text-gray-500 bg-slate-900/80 inline-block px-4 py-1 rounded-full border border-slate-800">
+                * 讲解时切换至 JSON 日志实时演示上述行为
+            </p>
+</div>
+</div>
+</body>
+</html>
+
+page 7
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cache 结构参数与读写策略 + 统计量</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-section {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(52, 211, 153, 0.3); /* emerald-400/30 */
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .card-section:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: rgba(52, 211, 153, 0.6);
+            box-shadow: 0 4px 20px -5px rgba(16, 185, 129, 0.15);
+        }
+
+        .badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .json-key { color: #60a5fa; } /* blue-400 */
+        .json-string { color: #a78bfa; } /* violet-400 */
+        .json-number { color: #f472b6; } /* pink-400 */
+        .json-bool { color: #34d399; } /* emerald-400 */
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-emerald-600 p-2 rounded-lg shadow-lg shadow-emerald-500/20">
+<i class="fas fa-memory text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">Cache 结构参数与读写策略</h1>
+</div>
+<div class="flex items-center space-x-2 text-sm text-gray-400">
+<span class="bg-slate-800 border border-slate-600 px-3 py-1 rounded-full text-xs font-mono text-emerald-400">
+                    L1 Data Cache Model
+                </span>
+</div>
+</div>
+<!-- Main Content: 3 Vertical Sections -->
+<div class="flex-1 flex flex-col p-6 gap-4 overflow-hidden">
+<!-- Section 1: Structure Parameters (Top) -->
+<div class="flex-[1.2] card-section rounded-xl p-5 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3 text-emerald-500/10 text-8xl -mt-4 -mr-4 pointer-events-none">
+<i class="fas fa-cubes"></i>
+</div>
+<div class="flex items-center mb-3 border-b border-emerald-500/30 pb-2">
+<div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 mr-3">
+<i class="fas fa-ruler-combined text-sm"></i>
+</div>
+<h2 class="text-lg font-bold text-emerald-100">结构参数：Direct-Mapped 与 2-Way</h2>
+</div>
+<div class="flex gap-6 h-full">
+<!-- Basic Params -->
+<div class="w-1/3 flex flex-col justify-center space-y-3">
+<div class="bg-slate-800/80 p-3 rounded border-l-4 border-emerald-500 flex justify-between items-center">
+<span class="text-gray-400 text-sm">Block Size</span>
+<span class="text-2xl font-bold text-white mono-font">8 <span class="text-xs text-gray-500">Bytes</span></span>
+</div>
+<div class="bg-slate-800/80 p-3 rounded border-l-4 border-teal-500 flex justify-between items-center">
+<span class="text-gray-400 text-sm">Set Count</span>
+<span class="text-2xl font-bold text-white mono-font">16 <span class="text-xs text-gray-500">Sets</span></span>
+</div>
+</div>
+<!-- Structure Visualization/Comparison -->
+<div class="w-2/3 bg-slate-900/50 rounded-lg border border-slate-700 p-3 flex flex-col justify-center">
+<div class="grid grid-cols-2 gap-4 h-full">
+<!-- Direct Mapped -->
+<div class="flex flex-col items-center justify-center border-r border-slate-700 pr-4">
+<span class="text-emerald-400 font-bold text-sm mb-2">Direct-Mapped</span>
+<div class="flex flex-col space-y-1 w-full max-w-[140px]">
+<div class="h-8 bg-slate-700 border border-slate-500 rounded flex items-center justify-center text-xs text-gray-300 shadow-sm">
+                                        Line 0
+                                    </div>
+</div>
+<p class="text-[10px] text-gray-500 mt-2 text-center">1 Line / Set</p>
+</div>
+<!-- 2-Way -->
+<div class="flex flex-col items-center justify-center">
+<span class="text-teal-400 font-bold text-sm mb-2">2-Way Set Assoc</span>
+<div class="flex flex-col space-y-1 w-full max-w-[140px]">
+<div class="h-8 bg-slate-700 border border-slate-500 rounded flex items-center justify-center text-xs text-gray-300 shadow-sm relative group">
+                                        Line 0
+                                        <span class="absolute right-1 w-2 h-2 bg-green-500 rounded-full opacity-0 group-hover:opacity-100" title="LRU Bit"></span>
+</div>
+<div class="h-8 bg-slate-700 border border-slate-500 rounded flex items-center justify-center text-xs text-gray-300 shadow-sm">
+                                        Line 1
+                                    </div>
+</div>
+<p class="text-[10px] text-gray-500 mt-2 text-center">2 Lines / Set + <span class="text-teal-300">LRU</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 2: Policy (Middle) -->
+<div class="flex-[1.2] card-section rounded-xl p-5 flex flex-col relative">
+<div class="absolute top-0 right-0 p-3 text-teal-500/10 text-8xl -mt-4 -mr-4 pointer-events-none">
+<i class="fas fa-exchange-alt"></i>
+</div>
+<div class="flex items-center mb-3 border-b border-teal-500/30 pb-2">
+<div class="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-400 mr-3">
+<i class="fas fa-sync-alt text-sm"></i>
+</div>
+<h2 class="text-lg font-bold text-teal-100">读写策略：Write-Back + Write-Allocate</h2>
+</div>
+<div class="grid grid-cols-2 gap-6 h-full">
+<!-- Read Policy -->
+<div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50 relative">
+<h3 class="text-sm font-bold text-teal-300 mb-3"><i class="fas fa-book-open mr-2"></i>Read Policy</h3>
+<div class="space-y-3 text-xs relative z-10">
+<div class="flex items-center">
+<span class="w-16 font-mono text-green-400">Hit</span>
+<span class="text-gray-400 mx-2">→</span>
+<span class="text-gray-200">直接从 Line 中读取数据</span>
+</div>
+<div class="flex items-center">
+<span class="w-16 font-mono text-red-400">Miss</span>
+<span class="text-gray-400 mx-2">→</span>
+<span class="text-gray-200">读 Mem Block 到 Cache</span>
+<span class="text-gray-400 mx-2">→</span>
+<span class="text-gray-200">返回数据</span>
+</div>
+</div>
+<!-- Flow Arrow Graphic Background -->
+<div class="absolute right-2 bottom-2 opacity-10 text-teal-400 text-4xl">
+<i class="fas fa-arrow-down"></i>
+</div>
+</div>
+<!-- Write Policy -->
+<div class="bg-slate-800/50 rounded-lg p-3 border border-slate-700/50 relative">
+<h3 class="text-sm font-bold text-orange-300 mb-3"><i class="fas fa-pen mr-2"></i>Write Policy</h3>
+<div class="space-y-2 text-xs relative z-10">
+<div class="flex items-start">
+<span class="w-16 font-mono text-green-400 mt-0.5">Hit</span>
+<span class="text-gray-400 mx-2 mt-0.5">→</span>
+<span class="text-gray-200 flex-1">更新 Cache, 标记 <span class="text-orange-400 mono-font">dirty=1</span><br/><span class="text-gray-500">(不立即写回 Mem)</span></span>
+</div>
+<div class="flex items-start border-t border-slate-700 pt-2">
+<span class="w-16 font-mono text-red-400 mt-0.5">Miss</span>
+<span class="text-gray-400 mx-2 mt-0.5">→</span>
+<span class="text-gray-200 flex-1">
+<span class="text-teal-300">Write Allocate</span>: 先 Load Block<br/>
+                                    再写入并置 dirty
+                                </span>
+</div>
+<div class="flex items-start pt-1">
+<span class="w-16 font-mono text-gray-500 mt-0.5">Evict</span>
+<span class="text-gray-400 mx-2 mt-0.5">→</span>
+<span class="text-gray-200 flex-1">仅当 <span class="text-orange-400 mono-font">dirty==1</span> 时写回 Mem</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 3: Statistics (Bottom) -->
+<div class="flex-[1.2] card-section rounded-xl p-5 flex flex-col relative">
+<div class="absolute top-0 right-0 p-3 text-blue-500/10 text-8xl -mt-4 -mr-4 pointer-events-none">
+<i class="fas fa-chart-bar"></i>
+</div>
+<div class="flex items-center mb-3 border-b border-blue-500/30 pb-2">
+<div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 mr-3">
+<i class="fas fa-chart-pie text-sm"></i>
+</div>
+<h2 class="text-lg font-bold text-blue-100">统计量：JSON 日志输出</h2>
+</div>
+<div class="flex gap-6 h-full items-center">
+<div class="w-1/2 text-sm text-gray-300 space-y-3">
+<p class="leading-relaxed">
+                            通过在 <span class="mono-font text-yellow-300">run()</span> 过程中收集每一次 Cache 访问的结果，最终输出详细的统计信息，为分析程序的<strong class="text-white">局部性</strong>提供量化依据。
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="badge bg-green-500/20 text-green-300">Read Hits</span>
+<span class="badge bg-red-500/20 text-red-300">Read Misses</span>
+<span class="badge bg-green-500/20 text-green-300">Write Hits</span>
+<span class="badge bg-orange-500/20 text-orange-300">Write Backs</span>
+</div>
+</div>
+<div class="w-1/2 bg-slate-900 rounded-lg border border-slate-700 p-4 font-mono text-xs shadow-inner overflow-hidden">
+<div class="flex items-center space-x-1 mb-2 opacity-50">
+<div class="w-2 h-2 rounded-full bg-red-500"></div>
+<div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+</div>
+<div class="space-y-1 leading-tight">
+<p><span class="json-key">"CACHE"</span>: {</p>
+<p class="pl-4"><span class="json-key">"enabled"</span>: <span class="json-bool">true</span>,</p>
+<p class="pl-4"><span class="json-key">"block_size"</span>: <span class="json-number">8</span>,</p>
+<p class="pl-4"><span class="json-key">"num_sets"</span>: <span class="json-number">16</span>,</p>
+<p class="pl-4"><span class="json-key">"read_hits"</span>: <span class="json-number">62064</span>,</p>
+<p class="pl-4"><span class="json-key">"read_misses"</span>: <span class="json-number">1</span>,</p>
+<p class="pl-4"><span class="json-key">"write_hits"</span>: <span class="json-number">153</span>,</p>
+<p class="pl-4"><span class="json-key">"write_misses"</span>: <span class="json-number">22</span>,</p>
+<p class="pl-4"><span class="json-key">"write_backs"</span>: <span class="json-number">22</span></p>
+<p>}</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+page 8
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cache Demo：局部性与结构优化验证</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-container {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .code-box {
+            background-color: #1e293b;
+            border-left: 3px solid;
+            font-size: 0.65rem;
+            line-height: 1.4;
+        }
+
+        .vs-badge {
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Syntax Highlighting */
+        .c-kw { color: #c678dd; } /* Keyword */
+        .c-fn { color: #61afef; } /* Function */
+        .c-var { color: #e06c75; } /* Variable */
+        .c-num { color: #d19a66; } /* Number */
+        .c-cmt { color: #5c6370; font-style: italic; } /* Comment */
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-purple-600 p-2 rounded-lg shadow-lg shadow-purple-500/20">
+<i class="fas fa-flask text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">四个 Cache demo：局部性验证 + 2-way 优化</h1>
+</div>
+<div class="flex items-center space-x-3 text-sm text-gray-400">
+<div class="flex items-center"><span class="w-2 h-2 bg-indigo-400 rounded-full mr-2"></span>时间局部性</div>
+<div class="flex items-center"><span class="w-2 h-2 bg-cyan-400 rounded-full mr-2"></span>空间局部性</div>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col p-6 gap-4 overflow-hidden">
+<!-- Top Section: Time Locality (Purple/Indigo Theme) -->
+<div class="flex-1 card-container rounded-xl p-5 border-t-4 border-indigo-500 flex flex-col relative overflow-hidden">
+<!-- Background Icon -->
+<div class="absolute top-0 right-0 p-2 text-indigo-500/10 text-8xl -mt-2 -mr-2 pointer-events-none">
+<i class="fas fa-history"></i>
+</div>
+<div class="flex items-center mb-3 border-b border-indigo-500/30 pb-2">
+<h2 class="text-lg font-bold text-indigo-300 flex items-center">
+<i class="fas fa-clock mr-2"></i>时间局部性：time_good vs time_bad
+                    </h2>
+<span class="ml-4 text-xs text-gray-400 bg-indigo-900/50 px-2 py-1 rounded border border-indigo-500/30">
+                        验证 Direct-Mapped 冲突与 2-Way 优化
+                    </span>
+</div>
+<div class="flex gap-6 h-full">
+<!-- Left: Code Comparison -->
+<div class="w-1/3 flex flex-col gap-3">
+<!-- Time Good -->
+<div class="code-box border-green-500 p-2 rounded">
+<div class="flex justify-between mb-1">
+<span class="text-green-400 font-bold">time_good</span>
+<span class="text-[10px] text-gray-500">分段访问</span>
+</div>
+<div class="mono-font text-gray-300">
+<span class="c-kw">for</span>(k=0; k&lt;R; k++) sum += <span class="c-var">a</span>[<span class="c-num">0</span>];<br/>
+<span class="c-kw">for</span>(k=0; k&lt;R; k++) sum += <span class="c-var">a</span>[<span class="c-num">16</span>];
+                            </div>
+<p class="text-[10px] text-gray-500 mt-1">
+<i class="fas fa-check-circle text-green-500 mr-1"></i>无冲突，各占一时
+                            </p>
+</div>
+<!-- Time Bad -->
+<div class="code-box border-red-500 p-2 rounded">
+<div class="flex justify-between mb-1">
+<span class="text-red-400 font-bold">time_bad</span>
+<span class="text-[10px] text-gray-500">交替访问 (Set冲突)</span>
+</div>
+<div class="mono-font text-gray-300">
+<span class="c-kw">for</span>(k=0; k&lt;R; k++) {<br/>
+                                  sum += <span class="c-var">a</span>[<span class="c-num">0</span>];<br/>
+                                  sum += <span class="c-var">a</span>[<span class="c-num">16</span>];<br/>
+                                }
+                            </div>
+<p class="text-[10px] text-gray-500 mt-1">
+<i class="fas fa-times-circle text-red-500 mr-1"></i>a[0], a[16] 映射同一Set
+                            </p>
+</div>
+</div>
+<!-- Right: Analysis -->
+<div class="w-2/3 flex flex-col justify-between">
+<!-- Table -->
+<div class="bg-slate-900/50 rounded-lg p-3 border border-slate-700">
+<table class="w-full text-xs text-left">
+<thead>
+<tr class="text-gray-500 border-b border-slate-700">
+<th class="pb-2 pl-2">策略</th>
+<th class="pb-2 text-green-400">time_good Misses</th>
+<th class="pb-2 text-red-400">time_bad Misses</th>
+<th class="pb-2">现象解析</th>
+</tr>
+</thead>
+<tbody class="text-gray-300">
+<tr class="border-b border-slate-800/50">
+<td class="py-2 pl-2 font-bold text-indigo-300">Direct-Mapped</td>
+<td class="py-2"><span class="vs-badge bg-green-900 text-green-300">Low</span> (Compulsory)</td>
+<td class="py-2"><span class="vs-badge bg-red-900 text-red-300">High</span> (Thrashing)</td>
+<td class="py-2 text-gray-500 text-[10px]">容量够但位置冲突，反复换入换出</td>
+</tr>
+<tr>
+<td class="py-2 pl-2 font-bold text-purple-300">2-Way Assoc</td>
+<td class="py-2"><span class="vs-badge bg-green-900 text-green-300">Low</span></td>
+<td class="py-2"><span class="vs-badge bg-green-900 text-green-300">Low</span> <i class="fas fa-arrow-down text-green-500"></i></td>
+<td class="py-2 text-gray-500 text-[10px]">Set 有 2 个 Line，容纳 2 个冲突块</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Conclusion -->
+<div class="bg-indigo-900/20 p-3 rounded border-l-4 border-indigo-400">
+<p class="text-xs text-indigo-100 leading-relaxed">
+<i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+<strong>小结：</strong> 当不同数据频繁竞争同一个 Cache Set 时（Ping-pong 效应），增加关联度（如 2-Way）能显著消除冲突缺失，体现了硬件结构对特定访问模式的优化。
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Section: Space Locality (Cyan/Blue Theme) -->
+<div class="flex-1 card-container rounded-xl p-5 border-t-4 border-cyan-500 flex flex-col relative overflow-hidden">
+<!-- Background Icon -->
+<div class="absolute top-0 right-0 p-2 text-cyan-500/10 text-8xl -mt-2 -mr-2 pointer-events-none">
+<i class="fas fa-th"></i>
+</div>
+<div class="flex items-center mb-3 border-b border-cyan-500/30 pb-2">
+<h2 class="text-lg font-bold text-cyan-300 flex items-center">
+<i class="fas fa-expand-arrows-alt mr-2"></i>空间局部性：space_good vs space_bad
+                    </h2>
+<span class="ml-4 text-xs text-gray-400 bg-cyan-900/50 px-2 py-1 rounded border border-cyan-500/30">
+                        验证 Cache Block 预取效应
+                    </span>
+</div>
+<div class="flex gap-6 h-full">
+<!-- Left: Code Comparison -->
+<div class="w-1/3 flex flex-col gap-3">
+<!-- Space Good -->
+<div class="code-box border-green-500 p-2 rounded">
+<div class="flex justify-between mb-1">
+<span class="text-green-400 font-bold">space_good</span>
+<span class="text-[10px] text-gray-500">连续访问 (Stride 1)</span>
+</div>
+<div class="mono-font text-gray-300">
+<span class="c-kw">for</span>(i=0; i&lt;N; i++)<br/>
+                                  sum += <span class="c-var">dense</span>[<span class="c-num">i</span>];
+                            </div>
+<p class="text-[10px] text-gray-500 mt-1">
+<i class="fas fa-check-circle text-green-500 mr-1"></i>1 Miss, 7 Hits (Block=8)
+                            </p>
+</div>
+<!-- Space Bad -->
+<div class="code-box border-red-500 p-2 rounded">
+<div class="flex justify-between mb-1">
+<span class="text-red-400 font-bold">space_bad</span>
+<span class="text-[10px] text-gray-500">跳跃访问 (Stride 8)</span>
+</div>
+<div class="mono-font text-gray-300">
+<span class="c-kw">for</span>(i=0; i&lt;N; i++)<br/>
+                                  sum += <span class="c-var">sparse</span>[<span class="c-num">i</span>*<span class="c-num">16</span>];
+                            </div>
+<p class="text-[10px] text-gray-500 mt-1">
+<i class="fas fa-times-circle text-red-500 mr-1"></i>每次访问都跨越新 Block
+                            </p>
+</div>
+</div>
+<!-- Right: Analysis -->
+<div class="w-2/3 flex flex-col justify-between">
+<!-- Logic Visualization -->
+<div class="flex gap-4 h-full">
+<div class="w-1/2 bg-slate-900/50 rounded p-3 border border-slate-700 flex flex-col justify-center items-center">
+<p class="text-xs font-bold text-green-400 mb-2">Good: 充分利用 Block</p>
+<div class="flex space-x-1">
+<div class="w-4 h-6 bg-green-500 rounded-sm"></div>
+<div class="w-4 h-6 bg-green-500/80 rounded-sm"></div>
+<div class="w-4 h-6 bg-green-500/60 rounded-sm"></div>
+<div class="w-4 h-6 bg-green-500/40 rounded-sm"></div>
+</div>
+<p class="text-[10px] text-gray-400 mt-2 text-center">Load 一次，服务多次</p>
+</div>
+<div class="w-1/2 bg-slate-900/50 rounded p-3 border border-slate-700 flex flex-col justify-center items-center">
+<p class="text-xs font-bold text-red-400 mb-2">Bad: 严重的 Thrashing</p>
+<div class="flex space-x-1">
+<div class="w-4 h-6 bg-red-500 rounded-sm"></div>
+<div class="w-4 h-6 bg-transparent border border-dashed border-gray-600 rounded-sm"></div>
+<div class="w-4 h-6 bg-transparent border border-dashed border-gray-600 rounded-sm"></div>
+<div class="w-4 h-6 bg-transparent border border-dashed border-gray-600 rounded-sm"></div>
+</div>
+<p class="text-[10px] text-gray-400 mt-2 text-center">8个分散块抢占同一 Set，<br/>2-Way 也救不了 (8 &gt; 2)</p>
+</div>
+</div>
+<!-- Conclusion -->
+<div class="bg-cyan-900/20 p-3 rounded border-l-4 border-cyan-400 mt-3">
+<p class="text-xs text-cyan-100 leading-relaxed">
+<i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+<strong>小结：</strong> 良好的空间局部性可以“喂饱”任何合理的 Cache。当工作集远大于关联度（如8个块抢2个坑）时，Cache 结构优化失效，必须从软件层面改进代码。
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+page 9
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Reloc Linker：动机 &amp; 功能一一对应</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-glow-purple {
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+        
+        .card-glow-orange {
+            box-shadow: 0 0 15px rgba(249, 115, 22, 0.1);
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+
+        .step-arrow {
+            position: relative;
+        }
+        .step-arrow::after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 8px solid #4b5563;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-purple-600 p-2 rounded-lg">
+<i class="fas fa-link text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">User Reloc Linker：动机 &amp; 功能一一对应</h1>
+</div>
+<div class="flex space-x-6 text-sm font-medium text-gray-400">
+<div class="flex items-center"><i class="fas fa-lightbulb mr-2 text-purple-400"></i>设计动机</div>
+<div class="flex items-center"><i class="fas fa-cogs mr-2 text-orange-400"></i>核心功能</div>
+</div>
+</div>
+<!-- Main Content - Two Columns -->
+<div class="flex-1 flex p-8 gap-8 overflow-hidden">
+<!-- Left Column: Motivation (Purple Theme) -->
+<div class="w-[40%] flex flex-col space-y-5">
+<div class="flex items-center space-x-3 mb-1">
+<div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 border border-purple-500/30">
+<i class="fas fa-bullseye"></i>
+</div>
+<h2 class="text-xl font-bold text-purple-400">动机：从硬编码到重定位</h2>
+</div>
+<!-- Problem & Solution -->
+<div class="bg-slate-800/60 rounded-xl p-5 border border-slate-700 card-glow-purple flex-1 flex flex-col">
+<!-- Before -->
+<div class="mb-4 relative">
+<h3 class="text-sm font-bold text-gray-400 mb-2 flex items-center">
+<i class="fas fa-times-circle mr-2 text-red-400"></i>无 Linker (硬编码)
+                        </h3>
+<div class="bg-slate-900/50 p-3 rounded border-l-4 border-red-500 space-y-2">
+<p class="text-xs text-gray-300">user.ys 需手动写死物理地址：</p>
+<div class="bg-black/30 p-2 rounded text-red-300 text-xs mono-font">.pos 0x2000 # Hardcoded!</div>
+<p class="text-xs text-gray-400 italic">痛点：内存布局一变，汇编代码全得改。</p>
+</div>
+<div class="absolute left-1/2 bottom-[-18px] transform -translate-x-1/2 text-gray-500 z-10 bg-slate-800 rounded-full px-2">
+<i class="fas fa-arrow-down"></i>
+</div>
+</div>
+<!-- After -->
+<div class="mb-4">
+<h3 class="text-sm font-bold text-white mb-2 flex items-center">
+<i class="fas fa-check-circle mr-2 text-green-400"></i>目标 (逻辑地址 + 0 基址)
+                        </h3>
+<div class="bg-slate-900/50 p-3 rounded border-l-4 border-green-500 space-y-2">
+<p class="text-xs text-gray-300">user 只关心逻辑地址，从 0 开始：</p>
+<div class="flex space-x-2">
+<div class="bg-black/30 p-2 rounded text-green-300 text-xs mono-font flex-1">.pos 0 # Code</div>
+<div class="bg-black/30 p-2 rounded text-green-300 text-xs mono-font flex-1">.pos 0x40 # Data</div>
+</div>
+<p class="text-xs text-gray-400">CPU 只知用户区始于 <span class="text-white mono-font">0x2000</span>，中间层负责映射。</p>
+</div>
+</div>
+<!-- Philosophy -->
+<div class="mt-auto bg-purple-900/20 p-3 rounded border border-purple-500/30">
+<p class="text-xs text-purple-200 leading-relaxed italic">
+                            "做一个极简的 Reloc Linker：把'符号 + 段布局 + 地址映射'这套 CS:APP 第7章的理念缩小到 Y86 world。"
+                        </p>
+</div>
+</div>
+</div>
+<!-- Right Column: Features (Orange Theme) -->
+<div class="w-[60%] flex flex-col space-y-5">
+<div class="flex items-center space-x-3 mb-1">
+<div class="w-8 h-8 rounded-full bg-orange-500/20 flex items-center justify-center text-orange-400 border border-orange-500/30">
+<i class="fas fa-cogs"></i>
+</div>
+<h2 class="text-xl font-bold text-orange-400">核心功能：解析 → 布局 → 重定位</h2>
+</div>
+<div class="flex-1 flex flex-col space-y-3">
+<!-- Feature 1 -->
+<div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700 card-glow-orange flex items-start space-x-3">
+<div class="bg-slate-700/50 px-2 py-1 rounded text-orange-400 font-bold text-lg mono-font">01</div>
+<div class="flex-1">
+<h3 class="text-sm font-bold text-white mb-1">解析待重定位地址 (伪重定位表)</h3>
+<ul class="list-disc list-inside text-xs text-gray-300 space-y-1 ml-1">
+<li>读取 <span class="mono-font text-yellow-400">.yo</span> 文件，从注释中提取 Label。</li>
+<li>识别 <span class="mono-font text-blue-300">call/jmp label</span>, <span class="mono-font text-blue-300">.quad label</span> 等需要重定位的指令。</li>
+<li>区分立即数（如 $3, $-8）与 Label，构建"简化版重定位表"。</li>
+</ul>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700 card-glow-orange flex items-start space-x-3">
+<div class="bg-slate-700/50 px-2 py-1 rounded text-orange-400 font-bold text-lg mono-font">02</div>
+<div class="flex-1">
+<h3 class="text-sm font-bold text-white mb-1">段布局与对齐 (Segment Layout)</h3>
+<div class="flex bg-slate-900/50 rounded p-2 text-xs mb-1">
+<div class="w-1/3 border-r border-gray-600 pr-2">
+<div class="text-gray-500 mb-1">Text Base</div>
+<div class="mono-font text-green-400">0x2000</div>
+</div>
+<div class="w-2/3 pl-2">
+<div class="text-gray-500 mb-1">Data Base (Aligned)</div>
+<div class="mono-font text-blue-400">align_up(text_end, 8)</div>
+</div>
+</div>
+<div class="bg-gray-800 p-1.5 rounded border-l-2 border-orange-500 text-[10px] text-gray-300 font-mono">
+                                map_addr(a) = a &lt; data_base ? TEXT_BASE+a : DATA_BASE+(a-data_base)
+                            </div>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="bg-slate-800/60 rounded-xl p-3 border border-slate-700 card-glow-orange flex items-start space-x-3">
+<div class="bg-slate-700/50 px-2 py-1 rounded text-orange-400 font-bold text-lg mono-font">03</div>
+<div class="flex-1">
+<h3 class="text-sm font-bold text-white mb-1">重定位并输出 (Relocation &amp; Output)</h3>
+<ul class="list-disc list-inside text-xs text-gray-300 space-y-1 ml-1">
+<li>对每个 8字节常数/valC：计算 <span class="mono-font text-green-300">new_val = map_addr(old_val)</span>。</li>
+<li>更新行地址字段，确保所有引用指向新的物理地址。</li>
+<li><span class="text-orange-300">结果：</span>生成可被模拟器直接加载的物理地址 <span class="mono-font">.yo</span> 文件。</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Command Line Example -->
+<div class="bg-black/40 rounded-lg p-3 border border-gray-700 font-mono text-xs mt-auto">
+<div class="flex items-center text-gray-500 mb-1 text-[10px] uppercase tracking-wider">
+<i class="fas fa-terminal mr-2"></i>Usage Example
+                    </div>
+<p class="text-green-400">$ yas user.ys</p>
+<p class="text-yellow-400">$ ./linker_4_user 0x2000 8 &lt; user.yo &gt; user_reloc.yo</p>
+<p class="text-blue-400">$ ./sim kernel.yo user_reloc.yo</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+page 10
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>总结与展望：从模拟器到“小型系统实验平台”</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .bg-grid {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0V0zm1 1h38v38H1V1z' fill='%231e293b' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .mono-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .card-base {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card-harvest {
+            border-left: 4px solid #fbbf24; /* amber-400 */
+        }
+
+        .card-reflect {
+            border-left: 4px solid #94a3b8; /* slate-400 */
+        }
+
+        .card-outlook {
+            border-top: 4px solid #38bdf8; /* sky-400 */
+        }
+
+        .card-outlook:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.8);
+            border-color: #60a5fa; /* blue-400 */
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-box {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="w-[1280px] h-[720px] bg-slate-900 bg-grid relative flex flex-col overflow-hidden">
+<!-- Header -->
+<div class="h-16 border-b border-slate-700 bg-slate-800/80 flex items-center px-8 justify-between backdrop-filter backdrop-blur-sm z-20">
+<div class="flex items-center space-x-4">
+<div class="bg-amber-500 p-2 rounded-lg shadow-lg shadow-amber-500/20">
+<i class="fas fa-flag-checkered text-white"></i>
+</div>
+<h1 class="text-2xl font-bold text-white tracking-tight">总结与展望：从模拟器到“小型系统实验平台”</h1>
+</div>
+<div class="flex items-center space-x-2 text-sm text-gray-400">
+<span class="bg-slate-800 border border-slate-600 px-3 py-1 rounded-full text-xs">
+<i class="fas fa-code-branch mr-1"></i> Final Project
+                </span>
+</div>
+</div>
+<!-- Main Content -->
+<div class="flex-1 flex flex-col p-6 gap-5 overflow-hidden">
+<!-- Upper Section: Harvest & Reflection (55% height) -->
+<div class="h-[52%] flex gap-5">
+<!-- Left: Harvest (CS:APP Alignment) -->
+<div class="flex-[1.4] card-base card-harvest rounded-xl p-5 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 p-3 text-amber-500/5 text-8xl -mt-2 -mr-2 pointer-events-none">
+<i class="fas fa-trophy"></i>
+</div>
+<h2 class="text-lg font-bold text-amber-400 mb-4 flex items-center">
+<i class="fas fa-star mr-2"></i>收获：CS:APP 理论的三维落地
+                    </h2>
+<div class="flex-1 grid grid-cols-3 gap-3">
+<!-- Col 1: ECF -->
+<div class="bg-slate-800/50 rounded p-3 border border-slate-700/50">
+<div class="text-amber-200 font-bold text-sm mb-2 border-b border-slate-600 pb-1">Ch8 ECF</div>
+<ul class="text-xs text-gray-300 space-y-1.5">
+<li><i class="fas fa-check text-green-400 mr-1"></i>Kernel/User 模式</li>
+<li><i class="fas fa-check text-green-400 mr-1"></i>Trap Frame 机制</li>
+<li><i class="fas fa-check text-green-400 mr-1"></i>统一向量表 IDT</li>
+</ul>
+</div>
+<!-- Col 2: Cache -->
+<div class="bg-slate-800/50 rounded p-3 border border-slate-700/50">
+<div class="text-amber-200 font-bold text-sm mb-2 border-b border-slate-600 pb-1">Ch6 Cache</div>
+<ul class="text-xs text-gray-300 space-y-1.5">
+<li><i class="fas fa-check text-green-400 mr-1"></i>2-Way Set Assoc</li>
+<li><i class="fas fa-check text-green-400 mr-1"></i>Write-Allocate</li>
+<li><i class="fas fa-check text-green-400 mr-1"></i>局部性量化实验</li>
+</ul>
+</div>
+<!-- Col 3: Linking -->
+<div class="bg-slate-800/50 rounded p-3 border border-slate-700/50">
+<div class="text-amber-200 font-bold text-sm mb-2 border-b border-slate-600 pb-1">Ch7 Linking</div>
+<ul class="text-xs text-gray-300 space-y-1.5">
+<li><i class="fas fa-check text-green-400 mr-1"></i>0 基址 User 程序</li>
+<li><i class="fas fa-check text-green-400 mr-1"></i>物理段对齐布局</li>
+<li><i class="fas fa-check text-green-400 mr-1"></i>Relocation Tool</li>
+</ul>
+</div>
+</div>
+<!-- Engineering Highlight -->
+<div class="mt-3 bg-amber-900/20 border border-amber-500/20 rounded p-2 flex items-center">
+<div class="icon-box bg-amber-500/20 text-amber-400 mr-3">
+<i class="fas fa-flask"></i>
+</div>
+<p class="text-xs text-amber-100">
+<strong>实验平台化：</strong> JSON 日志让 <span class="mono-font">PC/MODE/EXC/CACHE</span> 状态完全透明，模拟器不仅能跑代码，更能做“可观测实验”。
+                        </p>
+</div>
+</div>
+<!-- Right: Reflection & Engineering (Darker theme) -->
+<div class="flex-1 card-base card-reflect rounded-xl p-5 flex flex-col">
+<h2 class="text-lg font-bold text-slate-300 mb-4 flex items-center">
+<i class="fas fa-wrench mr-2"></i>工程与反思
+                    </h2>
+<!-- Engineering -->
+<div class="mb-3">
+<h3 class="text-xs font-bold text-blue-300 uppercase tracking-wider mb-2">工程亮点：功能分层</h3>
+<div class="text-xs text-gray-400 space-y-1">
+<p><span class="text-blue-400">●</span> 权限/Cache 下沉至 <span class="mono-font">read/write</span> 接口</p>
+<p><span class="text-blue-400">●</span> 异常逻辑集中于 <span class="mono-font">pending_exc</span></p>
+</div>
+</div>
+<!-- Limitations -->
+<div class="mt-auto">
+<h3 class="text-xs font-bold text-red-300 uppercase tracking-wider mb-2">当前局限 (Limitations)</h3>
+<div class="bg-slate-900/50 rounded p-2 space-y-2">
+<div class="flex items-start">
+<i class="fas fa-minus-circle text-red-500/50 mt-0.5 mr-2 text-xs"></i>
+<p class="text-xs text-gray-500">单进程模型，无真实上下文切换</p>
+</div>
+<div class="flex items-start">
+<i class="fas fa-minus-circle text-red-500/50 mt-0.5 mr-2 text-xs"></i>
+<p class="text-xs text-gray-500">Linker 仅支持单文件，不支持跨模块</p>
+</div>
+<div class="flex items-start">
+<i class="fas fa-minus-circle text-red-500/50 mt-0.5 mr-2 text-xs"></i>
+<p class="text-xs text-gray-500">EXC_INTR Handler 仅占位，未实现调度</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Lower Section: Outlook (30% height) -->
+<div class="h-[35%] flex flex-col">
+<div class="flex items-center mb-3">
+<i class="fas fa-rocket text-sky-400 mr-2"></i>
+<h2 class="text-lg font-bold text-white">展望：让中断和 ECF 架子支撑更大的 OS 实验</h2>
+<div class="h-px bg-slate-700 flex-1 ml-4"></div>
+</div>
+<div class="flex-1 grid grid-cols-3 gap-5">
+<!-- Outlook 1 -->
+<div class="card-base card-outlook rounded-lg p-4 flex flex-col justify-center group">
+<div class="flex items-center mb-2">
+<div class="icon-box bg-sky-500/20 text-sky-400 mr-3 group-hover:scale-110 transition-transform">
+<i class="fas fa-clock"></i>
+</div>
+<h3 class="text-sm font-bold text-sky-200">调度器 + Timer Interrupt</h3>
+</div>
+<p class="text-xs text-gray-400 leading-relaxed">
+                            利用 <span class="mono-font text-sky-300">EXC_INTR</span> 模拟时钟中断，在 Handler 中实现 Round-Robin 调度算法。
+                        </p>
+</div>
+<!-- Outlook 2 -->
+<div class="card-base card-outlook rounded-lg p-4 flex flex-col justify-center group">
+<div class="flex items-center mb-2">
+<div class="icon-box bg-purple-500/20 text-purple-400 mr-3 group-hover:scale-110 transition-transform">
+<i class="fas fa-random"></i>
+</div>
+<h3 class="text-sm font-bold text-purple-200">进程与上下文切换</h3>
+</div>
+<p class="text-xs text-gray-400 leading-relaxed">
+                            定义 PCB 结构，实现类似 fork/exec 的原语，保存与恢复全套 <span class="mono-font text-purple-300">regs/pc/mode</span>。
+                        </p>
+</div>
+<!-- Outlook 3 -->
+<div class="card-base card-outlook rounded-lg p-4 flex flex-col justify-center group">
+<div class="flex items-center mb-2">
+<div class="icon-box bg-teal-500/20 text-teal-400 mr-3 group-hover:scale-110 transition-transform">
+<i class="fas fa-network-wired"></i>
+</div>
+<h3 class="text-sm font-bold text-teal-200">高级 Cache &amp; Linking</h3>
+</div>
+<p class="text-xs text-gray-400 leading-relaxed">
+                            增加 Victim Cache 观察冲突改善；扩展 Linker 支持多 .o 文件合并与全局符号解析。
+                        </p>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="h-16 flex flex-col items-center justify-center mt-auto relative">
+<div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-px bg-slate-700"></div>
+<div class="flex items-center space-x-3 text-slate-400 mb-1">
+<i class="fas fa-microchip text-2xl text-indigo-500 animate-pulse"></i>
+<span class="text-lg font-light tracking-widest">谢谢聆听 · 欢迎提问</span>
+</div>
+<p class="text-[10px] text-slate-600 font-mono">Y86-64 EXTENSION PROJECT 2025</p>
+</div>
+</div>
+</div>
+</body>
+</html>

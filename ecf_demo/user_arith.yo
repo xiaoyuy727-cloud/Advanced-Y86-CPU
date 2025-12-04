@@ -1,0 +1,4 @@
+0x2000: 30F0FFFFFFFFFFFFFF7F   | irmovq $0x7fffffffffffffff,%rax
+0x200A: 30F30100000000000000   | irmovq $1,%rbx
+0x2014: 6030                   | addq %rbx,%rax        # 溢出 -> EXC_ARITH
+0x2016: 00                     | halt

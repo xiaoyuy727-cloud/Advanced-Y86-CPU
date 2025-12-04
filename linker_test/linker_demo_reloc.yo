@@ -1,0 +1,4 @@
+0x2000: 30 f7 40 20 00 00 00 00 00 00 | irmovq array, %rdi
+0x200a: 30 f0 03 00 00 00 00 00 00 00 | irmovq $3, %rax
+0x2014: 00 | halt
+0x2040: 40 20 00 00 00 00 00 00 | array: .quad array

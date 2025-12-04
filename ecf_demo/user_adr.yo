@@ -1,0 +1,5 @@
+0x2000: 30F00100000000000000   | irmovq $1,%rax
+0x200A: 30F30200000000000000   | irmovq $2,%rbx
+0x2014: 30F38000000000000000   | irmovq $0x80,%rbx    # rbx = 0x80 (KERR_INFO，kernel 区)
+0x201E: 40030000000000000000   | rmmovq %rax,0(%rbx)  # 用户态写 kernel -> EXC_ADR
+0x2028: 00                     | halt                 # handler_adr 里会 halt，这里到不了

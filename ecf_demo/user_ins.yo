@@ -1,0 +1,3 @@
+0x2000: 10                     | nop
+0x2001: F0                     | .byte 0xF0   # icode=0xF, ifun=0 -> 非法指令
+0x2002: 00                     | halt

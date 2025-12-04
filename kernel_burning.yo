@@ -1,0 +1,126 @@
+                                    | 内核内存区域
+                                    | 
+                                    | IDT
+                                    | handler
+                                    | 内存栈（从下往上长）0xFFF-0X500
+                                    | 
+                                    | 
+                                    | 
+
+                                    | 
+
+
+
+                                    | # 内核错误信息区域，用于记录异常情况
+0x080:                              | 	.pos 0x80
+0x080:                              | KERR_INFO:
+0x080: 0000000000000000             | 	.quad 0                # [0]   exc_code
+0x088: 0000000000000000             | 	.quad 0                # [8]   old_pc
+0x090: 0000000000000000             | 	.quad 0                # [16]  old_mode
+
+
+                                    | # ===== 异常向量表 (IDT)，基址 = 0x0100 =====
+                                    | # 每项 8 字节，索引 = 异常号 EXC_xxx
+0x100:                              | 	.pos 0x100
+                                    | # EXC_NONE = 0: 暂时没有 handler，填 0
+0x100: 0000000000000000             | vec_exc_none:      .quad 0x0000000000000000
+                                    | # EXC_ADR = 1 -> handler_adr @ 0x180
+0x108: 8001000000000000             | vec_exc_adr:       .quad 0x0000000000000180
+                                    | # EXC_INS = 2 -> handler_ins @ 0x1C0
+0x110: c001000000000000             | vec_exc_ins:       .quad 0x00000000000001c0
+                                    | # EXC_ARITH = 3 -> handler_arith @ 0x200
+0x118: 0002000000000000             | vec_exc_arith:     .quad 0x0000000000000200
+                                    | # EXC_SYS_MOVREG = 4 -> handler_sys_movreg @ 0x240
+0x120: 4002000000000000             | vec_exc_sys_mov:   .quad 0x0000000000000240
+                                    | # EXC_SYSRET = 5 -> handler_sysret @ 0x2A0
+0x128: a002000000000000             | vec_exc_sysret:    .quad 0x00000000000002a0
+                                    | # EXC_INTR = 6 -> handler_intr @ 0x2C0
+0x130: c002000000000000             | vec_exc_intr:      .quad 0x00000000000002c0
+
+
+
+
+                                    |ADR
+0x180:                              |   .pos 0x180
+0x180: 30F78000000000000000         | handler_adr: irmovq KERR_INFO, %rdi
+0x18A: 50240800000000000000         |            mrmovq  8(%rsp), %rdx      # old_pc
+0x194: 50343000000000000000         |            mrmovq 48(%rsp), %rbx      # old_mode
+0x19E: 40070000000000000000         |            rmmovq %rax,  0(%rdi)      # [KERR_INFO+0]  = exc_code
+0x1A8: 40270800000000000000         |            rmmovq %rdx,  8(%rdi)      # [KERR_INFO+8]  = old_pc
+0x1B2: 40371000000000000000         |            rmmovq %rbx, 16(%rdi)      # [KERR_INFO+16] = old_mode
+0x1BC: 00                           |            halt
+
+                                    | # EXC_INS handler: 记录非法指令异常后终止程序
+0x1C0:                              |   .pos 0x1C0
+0x1C0: 30F78000000000000000         | handler_ins: irmovq KERR_INFO, %rdi
+0x1CA: 50240800000000000000         |             mrmovq  8(%rsp), %rdx     # old_pc
+0x1D4: 50343000000000000000         |             mrmovq 48(%rsp), %rbx     # old_mode
+0x1DE: 40070000000000000000         |             rmmovq %rax,  0(%rdi)     # exc_code
+0x1E8: 40270800000000000000         |             rmmovq %rdx,  8(%rdi)     # old_pc
+0x1F2: 40371000000000000000         |             rmmovq %rbx, 16(%rdi)     # old_mode
+0x1FC: 00                           |             halt
+
+
+
+                                    | # EXC_ARITH handler: 记录算术溢出异常后终止程序
+0x200:                              |   .pos 0x200
+0x200: 30F78000000000000000         | handler_arith: irmovq KERR_INFO, %rdi
+0x20A: 50240800000000000000         |               mrmovq  8(%rsp), %rdx   # old_pc
+0x214: 50343000000000000000         |               mrmovq 48(%rsp), %rbx   # old_mode
+0x21E: 40070000000000000000         |               rmmovq %rax,  0(%rdi)   # exc_code
+0x228: 40270800000000000000         |               rmmovq %rdx,  8(%rdi)   # old_pc
+0x232: 40371000000000000000         |               rmmovq %rbx, 16(%rdi)   # old_mode
+0x23C: 00                           |               halt
+
+
+
+
+                                    | # EXC_SYS_MOVREG handler @ 0x240
+                                    | # 约定:
+                                    | #   %rbx = 目标寄存器 ID (0 -> %rax, 1 -> %rcx)
+                                    | #   %rdx = 要写入的值
+                                    | # trap frame 留在栈上, 用 IRET 返回用户态
+
+0x240:                              | 	.pos 0x240
+0x240:                              | handler_sys_movreg:
+0x240: 203a                         | 	rrmovq %rbx,%r10     # r10 = id
+0x242: 30fb0000000000000000         | 	irmovq $0,%r11       # r11 = 0
+0x24c: 61ba                         | 	subq %r11,%r10       # r10 = id - 0
+0x24e: 737702000000000000           | 	je   set_rax         # id == 0 -> 写 %rax
+
+0x257: 203a                         | 	rrmovq %rbx,%r10     # r10 = id
+0x259: 30fb0100000000000000         | 	irmovq $1,%r11       # r11 = 1
+0x263: 61ba                         | 	subq %r11,%r10       # r10 = id - 1
+0x265: 738202000000000000           | 	je   set_rcx         # id == 1 -> 写 %rcx
+
+0x26e: 708d02000000000000           | 	jmp  sysmovret       # 其他 id: 不做事，直接返回
+
+0x277:                              | set_rax:
+0x277: 2020                         | 	rrmovq %rdx,%rax     # %rax = value
+0x279: 708d02000000000000           | 	jmp  sysmovret
+
+0x282:                              | set_rcx:
+0x282: 2021                         | 	rrmovq %rdx,%rcx     # %rcx = value
+0x284: 708d02000000000000           | 	jmp  sysmovret
+
+0x28d:                              | sysmovret:
+0x28d: d0                           | 	iret                 # 从 trap frame 恢复 & 回到用户态
+
+
+
+
+
+
+                                    |EXC_SYSRET
+0x2A0:                              |   .pos 0x2A0
+0x2A0: 40240800000000000000         | handler_sysret: rmmovq %rdx,8(%rsp)   # 修改 trap frame 中的 fault_pc/new_pc
+0x2AA: d0                           |                iret                   # 从 trap frame 恢复 & 回到 new_pc
+
+
+                                    | # EXC_INTR handler @ 0x2C0: 什么都不干，直接返回
+0x2C0:                              | 	.pos 0x2C0
+0x2C0:                              | handler_intr:
+0x2C0: d0                           | 	iret
+
+0x300:                              |   .pos 0x300
+0x300: 70002000000000000000         | kernel_start: jmp 0x2000
